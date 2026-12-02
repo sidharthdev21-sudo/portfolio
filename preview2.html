@@ -96,7 +96,8 @@
   .hero{padding:40px 0 16px}
   .hero-card{background:var(--surface-container);border-radius:28px;padding:40px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
   .avatar{width:176px;height:176px;border-radius:50%;background:var(--primary-container);overflow:hidden;position:relative;flex:none}
-  .avatar img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:118%;height:auto}
+  .avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .avatar{background:none!important;box-shadow:0 0 0 4px var(--surface-lowest),var(--e2)}
   .avatar-wrap{position:relative}
   .photo-btn{position:absolute;right:0;bottom:6px;display:none}
   body.is-owner .photo-btn{display:grid}
@@ -304,7 +305,7 @@
   <div class="container hero">
     <div class="hero-card rv">
       <div class="avatar-wrap">
-        <div class="avatar" id="photo"><img src="sid.webp" alt="Sid Dev" width="602" height="640"></div>
+        <div class="avatar" id="photo"><img src="sid-round.webp" alt="Sid Dev" width="480" height="480"></div>
         <button class="photo-btn sl" id="photoBtn" type="button" aria-label="Change profile photo"><span class="ms" aria-hidden="true">photo_camera</span></button>
         <input type="file" id="photoInput" accept="image/*" hidden>
         <div id="profileBox" data-p="profile"><p class="mnote"></p></div>

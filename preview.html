@@ -92,6 +92,11 @@
   [data-theme="dark"] .photo{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
   .photo .ph-fallback{width:100%;height:100%}
+
+  .photo.has-img{background:none;box-shadow:none;border-radius:0;overflow:visible;width:300px;height:318px;left:4%}
+  .photo.has-img::before{content:"";position:absolute;left:50%;top:18%;width:240px;height:240px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 68%)}
+  [data-theme="dark"] .photo.has-img::before{background:radial-gradient(circle,rgba(185,174,255,.28),rgba(185,174,255,0) 68%)}
+  .photo.has-img img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 76%,transparent 100%),linear-gradient(0deg,#000 0,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 76%,transparent 100%);filter:drop-shadow(0 14px 24px rgba(40,30,110,.18))}
   .photo-btn{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:11px;padding:6px 10px;border-radius:999px;border:0;background:rgba(21,18,43,.8);color:#fff;cursor:pointer;display:none;white-space:nowrap}
   body.is-owner .photo-btn{display:inline-flex}
   #profileBox .mnote{position:absolute;left:5%;bottom:-22px;font-size:10px}
@@ -311,6 +316,7 @@
     .c-proj,.c-contact{grid-column:1/-1;grid-row:auto}
     .hero-copy{left:6%;right:6%;top:26px}
     .photo{left:50%;transform:translateX(-50%);width:170px;height:190px}
+    .photo.has-img{left:50%;width:230px;height:244px}
     .duo{grid-template-columns:1fr}
     .c-res .tags{flex-direction:row;flex-wrap:wrap;gap:4px 14px;margin:14px 0 16px}
   }
@@ -356,17 +362,10 @@
         <div class="hero-grid"></div>
         <svg class="chart" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 L60 238 L110 246 L160 220 L210 228 L260 196 L300 206 L350 170 L400 182 L450 150 L490 160 L540 118 L590 132 L640 92 L690 104 L740 58 L800 30"/></svg>
         <svg class="spark" style="left:34%;top:28%;width:18px;height:18px" viewBox="0 0 24 24"><path d="M12 0c.6 5.6 6.4 11.4 12 12-5.6.6-11.4 6.4-12 12-.6-5.6-6.4-11.4-12-12C5.6 11.4 11.4 5.6 12 0z"/></svg>
-        <svg class="spark s2" style="left:69%;top:9%;width:12px;height:12px" viewBox="0 0 24 24"><path d="M12 0c.6 5.6 6.4 11.4 12 12-5.6.6-11.4 6.4-12 12-.6-5.6-6.4-11.4-12-12C5.6 11.4 11.4 5.6 12 0z"/></svg>
+        <svg class="spark s2" style="left:84%;top:16%;width:12px;height:12px" viewBox="0 0 24 24"><path d="M12 0c.6 5.6 6.4 11.4 12 12-5.6.6-11.4 6.4-12 12-.6-5.6-6.4-11.4-12-12C5.6 11.4 11.4 5.6 12 0z"/></svg>
         <svg class="spark s3" style="left:38%;top:64%;width:22px;height:22px" viewBox="0 0 24 24"><path d="M12 0c.6 5.6 6.4 11.4 12 12-5.6.6-11.4 6.4-12 12-.6-5.6-6.4-11.4-12-12C5.6 11.4 11.4 5.6 12 0z"/></svg>
-        <div class="photo" id="photo">
-          <svg class="ph-fallback" viewBox="0 0 230 265" aria-hidden="true">
-            <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C6CF7"/><stop offset="1" stop-color="#4E3EE6"/></linearGradient></defs>
-            <circle cx="115" cy="98" r="44" fill="#F2EEFF"/>
-            <path d="M71 92c0-30 20-48 44-48s44 18 44 48c-8-14-22-22-44-22s-36 8-44 22z" fill="#2A2160"/>
-            <rect x="86" y="92" width="24" height="16" rx="6" fill="none" stroke="#2A2160" stroke-width="3"/><rect x="120" y="92" width="24" height="16" rx="6" fill="none" stroke="#2A2160" stroke-width="3"/><path d="M110 99h10" stroke="#2A2160" stroke-width="3"/>
-            <path d="M28 265c4-58 40-92 87-92s83 34 87 92z" fill="url(#sk)"/>
-            <path d="M100 172l15 26 15-26" fill="#F2EEFF"/>
-          </svg>
+        <div class="photo has-img" id="photo">
+          <img src="sid.webp" alt="Sid Dev" width="602" height="640" fetchpriority="high">
           <button class="photo-btn" id="photoBtn" type="button">Change photo</button>
           <input type="file" id="photoInput" accept="image/*" hidden>
         </div>
@@ -619,7 +618,7 @@ document.addEventListener('media:loaded',e=>{
   document.getElementById('riVideos').hidden=document.getElementById('videos').hidden;
   const m=list[list.length-1];
   let img=ph.querySelector('img');
-  if(m){if(!img){img=document.createElement('img');img.alt='Sid Dev';ph.prepend(img)}img.src=pub(m.path);ph.querySelector('.ph-fallback').style.display='none'}
+  if(m&&img){img.src=pub(m.path)}
 });
 document.getElementById('photoBtn').onclick=()=>document.getElementById('photoInput').click();
 document.getElementById('photoInput').onchange=e=>{const f=[...e.target.files].filter(x=>x.type.startsWith('image/'));e.target.value='';if(f.length&&window.__sbUpload)window.__sbUpload(document.getElementById('profileBox'),f.slice(0,1))};

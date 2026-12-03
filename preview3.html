@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sid Dev — Product Manager</title>
+<meta name="description" content="Sid Dev — Aspiring Product Manager in Kochi, India. Passion projects, professional product work and product management content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== Atlassian Design System tokens ===== */
+  :root{
+    --text:#172B4D; --text-subtle:#44546F; --text-subtlest:#626F86; --text-inverse:#FFFFFF;
+    --link:#0C66E4; --brand:#0C66E4; --brand-hover:#0055CC; --brand-bold:#09326C;
+    --surface:#FFFFFF; --surface-sunken:#F7F8F9; --surface-raised:#FFFFFF; --page:#FFFFFF;
+    --neutral:#091E420F; --neutral-hover:#091E4224; --neutral-subtle-hover:#091E420F;
+    --selected:#E9F2FF; --selected-text:#0C66E4;
+    --border:#091E4224; --border-bold:#758195; --border-focus:#388BFF;
+    --shadow-raised:0 1px 1px #091E4240,0 0 1px #091E424F;
+    --shadow-overlay:0 8px 12px #091E4226,0 0 1px #091E424F;
+    --green:#22A06B; --green-subtle:#DCFFF1; --green-text:#216E4E; --green-bold:#1F845A;
+    --blue-subtle:#E9F2FF; --blue-text:#0055CC;
+    --purple:#8270DB; --purple-subtle:#F3F0FF; --purple-text:#5E4DB2; --purple-bold:#6E5DC6;
+    --teal:#1D9AAA; --teal-subtle:#E7F9FF; --teal-text:#206A83;
+    --orange:#E56910; --orange-subtle:#FFF3EB; --orange-text:#A54800;
+    --yellow:#F5CD47; --yellow-subtle:#FFF7D6; --yellow-text:#7F5F01;
+    --magenta:#CD519D; --magenta-subtle:#FFECF8; --red:#C9372C; --red-subtle:#FFECEB; --red-text:#AE2E24;
+    --sans:"Inter",ui-sans-serif,-apple-system,"Segoe UI",Ubuntu,system-ui,sans-serif;
+    --display:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  [data-theme="dark"]{
+    --text:#B6C2CF; --text-subtle:#9FADBC; --text-subtlest:#8C9BAB; --link:#579DFF; --brand:#579DFF; --brand-hover:#85B8FF; --brand-bold:#CCE0FF;
+    --surface:#22272B; --surface-sunken:#161A1D; --surface-raised:#282E33; --page:#1D2125;
+    --neutral:#A1BDD914; --neutral-hover:#A6C5E229; --selected:#1C2B41; --selected-text:#579DFF;
+    --border:#A6C5E229; --border-bold:#738496;
+    --shadow-raised:0 1px 1px #03040442,0 0 1px #03040480; --shadow-overlay:0 8px 12px #0304045C,0 0 1px #03040480;
+    --green-subtle:#164B35; --green-text:#7EE2B8; --blue-subtle:#09326C; --blue-text:#85B8FF;
+    --purple-subtle:#2B273F; --purple-text:#B8ACF6; --teal-subtle:#1E3137; --teal-text:#9DD9EE;
+    --orange-subtle:#38291E; --orange-text:#FEC195; --yellow-subtle:#332E1B; --yellow-text:#F5CD47;
+    --red-subtle:#42221F; --red-text:#FD9891; --magenta-subtle:#3D2232;
+  }
+  [data-theme="dark"] .hero-head{color:#DEE4EA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--page);color:var(--text);font-family:var(--sans);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;border-radius:3px}
+  .container{max-width:1160px;margin:0 auto;padding:0 32px}
+  svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ===== top navigation ===== */
+  .nav{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);height:56px}
+  .nav .container{height:100%;display:flex;align-items:center;gap:4px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;margin-right:16px;color:var(--text)}
+  .logo .sq{width:28px;height:28px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;letter-spacing:.02em}
+  [data-theme="dark"] .logo .sq{color:#1D2125}
+  .nl{height:32px;padding:0 10px;border-radius:3px;display:inline-flex;align-items:center;font-weight:500;color:var(--text-subtle);position:relative;white-space:nowrap}
+  .nl:hover{background:var(--neutral);color:var(--text)}
+  .nl.on{color:var(--selected-text)}
+  .nl.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-12px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+  .nav .sp{flex:1}
+  .search{position:relative;width:220px}
+  .search input{width:100%;height:32px;border-radius:6px;border:1px solid var(--border-bold);background:var(--surface);color:var(--text);font:inherit;padding:0 10px 0 32px;outline:none}
+  .search input:focus{border-color:var(--border-focus);box-shadow:inset 0 0 0 1px var(--border-focus)}
+  .search svg{position:absolute;left:10px;top:8px;color:var(--text-subtlest)}
+  .sugg{position:absolute;left:0;right:0;top:38px;background:var(--surface-raised);border-radius:6px;box-shadow:var(--shadow-overlay);padding:6px 0;list-style:none;z-index:30;min-width:260px}
+  .sugg li{padding:8px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;border-left:2px solid transparent}
+  .sugg li small{color:var(--text-subtlest);font-size:11px;text-transform:uppercase;font-weight:600;letter-spacing:.03em}
+  .sugg li.on,.sugg li:hover{background:var(--neutral);border-left-color:var(--brand)}
+  .icon-btn{width:32px;height:32px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-subtle)}
+  .icon-btn:hover{background:var(--neutral)}
+  .icon-btn svg{width:18px;height:18px}
+  .mini-av{width:28px;height:28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--surface);margin-left:4px}
+  .mini-av img{width:100%;height:100%;object-fit:cover}
+
+  /* ===== buttons, lozenges, tags, badges ===== */
+  .btn{height:32px;padding:0 12px;border-radius:3px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .1s}
+  .btn.lg{height:40px;padding:0 16px;font-size:14px}
+  .btn.primary{background:var(--brand);color:#fff}
+  [data-theme="dark"] .btn.primary{color:#1D2125}
+  .btn.primary:hover{background:var(--brand-hover)}
+  .btn.default{background:var(--neutral);color:var(--text-subtle)}
+  .btn.default:hover{background:var(--neutral-hover);color:var(--text)}
+  .btn.subtle{background:transparent;color:var(--text-subtle)}
+  .btn.subtle:hover{background:var(--neutral)}
+  .btn.link{background:transparent;color:var(--link);padding:0 4px}
+  .btn.link:hover{text-decoration:underline}
+  .loz{display:inline-flex;align-items:center;height:16px;padding:0 4px;border-radius:3px;font-size:11px;font-weight:700;line-height:16px;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;background:var(--neutral);color:var(--text-subtle)}
+  .loz.success{background:var(--green-subtle);color:var(--green-text)}
+  .loz.progress{background:var(--blue-subtle);color:var(--blue-text)}
+  .loz.new{background:var(--purple-subtle);color:var(--purple-text)}
+  .loz.moved{background:var(--yellow-subtle);color:var(--yellow-text)}
+  .loz.bold.success{background:var(--green-bold);color:#fff}
+  .tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:3px;background:var(--neutral);color:var(--text);font-size:12px;white-space:nowrap}
+  .tag.c-blue{background:var(--blue-subtle);color:var(--blue-text)}
+  .tag.c-purple{background:var(--purple-subtle);color:var(--purple-text)}
+  .tag.c-teal{background:var(--teal-subtle);color:var(--teal-text)}
+  .tag.c-green{background:var(--green-subtle);color:var(--green-text)}
+  .tag.c-orange{background:var(--orange-subtle);color:var(--orange-text)}
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:16px;padding:0 6px;border-radius:8px;background:var(--neutral);color:var(--text);font-size:12px;font-weight:500}
+  .sq-av{width:32px;height:32px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;flex:none}
+  .sq-av.sm{width:20px;height:20px;border-radius:4px;font-size:9px}
+  .sq-av.lg{width:48px;height:48px;border-radius:8px;font-size:16px}
+  .bg-blue{background:linear-gradient(135deg,#388BFF,#0C66E4)}
+  .bg-purple{background:linear-gradient(135deg,#9F8FEF,#6E5DC6)}
+  .bg-teal{background:linear-gradient(135deg,#6CC3E0,#1D9AAA)}
+  .bg-orange{background:linear-gradient(135deg,#FEA362,#E56910)}
+  .bg-green{background:linear-gradient(135deg,#4BCE97,#1F845A)}
+  .bg-magenta{background:linear-gradient(135deg,#E774BB,#AE4787)}
+  .h-over{font-size:12px;font-weight:600;color:var(--text-subtlest);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ===== hero ===== */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--surface-sunken),var(--page));border-bottom:1px solid var(--border)}
+  .hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:80px}
+  .breadcrumbs{display:flex;align-items:center;gap:8px;color:var(--text-subtlest);font-size:14px;margin-bottom:20px}
+  .breadcrumbs span:not(:last-child)::after{content:"/";margin-left:8px;color:var(--text-subtlest)}
+  .hero-head{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,56px);line-height:1.06;letter-spacing:-.02em;color:var(--brand-bold)}
+  [data-theme="dark"] .hero-head{color:#DEE4EA}
+  .hero-head .hl{background:linear-gradient(90deg,#0C66E4,#8270DB 55%,#CD519D);-webkit-background-clip:text;background-clip:text;color:transparent}
+  [data-theme="dark"] .hero-head .hl{background:linear-gradient(90deg,#579DFF,#B8ACF6 55%,#F797D2);-webkit-background-clip:text;background-clip:text}
+  .hero p.lead{margin-top:20px;font-size:18px;line-height:28px;color:var(--text-subtle);max-width:52ch}
+  .hero .actions{margin-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+  .hero .meta{margin-top:28px;display:flex;gap:20px;flex-wrap:wrap;color:var(--text-subtle)}
+  .hero .meta span{display:inline-flex;align-items:center;gap:6px}
+  .stage{position:relative;height:420px}
+  .shape{position:absolute;border-radius:50%}
+  .s1{width:300px;height:300px;right:40px;top:40px;background:#0C66E4;border-radius:50% 50% 50% 0}
+  .s2{width:120px;height:120px;right:0;top:10px;background:#F5CD47;border-radius:0 120px 0 0}
+  .s3{width:110px;height:110px;left:30px;bottom:40px;background:#8270DB;border-radius:110px 0 0 0}
+  .s4{width:70px;height:70px;right:20px;bottom:30px;background:#1D9AAA;border-radius:12px;transform:rotate(18deg)}
+  .s5{width:16px;height:16px;left:110px;top:70px;background:#CD519D}
+  .s6{width:60px;height:60px;left:10px;top:150px;border:10px solid #22A06B;background:none}
+  [data-theme="dark"] .shape{opacity:.85}
+  .portrait{position:absolute;right:80px;top:80px;width:220px;height:220px;border-radius:50%;box-shadow:0 0 0 6px var(--surface),var(--shadow-overlay);overflow:visible}
+  .portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+  .presence{position:absolute;right:16px;bottom:16px;width:28px;height:28px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px var(--surface)}
+  .presence::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff;clip-path:polygon(0 50%,40% 90%,100% 10%,100% 30%,40% 100%,0 70%)}
+  .photo-btn{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:none}
+  body.is-owner .photo-btn{display:inline-flex}
+  #profileBox .mnote{position:absolute;right:80px;top:310px;font-size:11px}
+  .float{position:absolute;background:var(--surface-raised);border-radius:8px;box-shadow:var(--shadow-overlay);padding:10px 12px;width:230px;animation:bob 6s ease-in-out infinite}
+  .float.f2{animation-delay:-3s}
+  .float .l1{font-size:13px;font-weight:500;color:var(--text);line-height:18px}
+  .float .l2{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-subtlest)}
+  .float .l2 .sp{flex:1}
+  .f1{left:0;top:40px}
+  .f2{left:40px;bottom:0}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* ===== sections ===== */
+  section{padding:72px 0 0}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .sec-h h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:34px;letter-spacing:-.01em;margin-top:6px;color:var(--text)}
+  [data-theme="dark"] .sec-h h2{color:#DEE4EA}
+  .sec-h h2 small{font-family:var(--sans);font-weight:400;font-size:16px;color:var(--text-subtlest);letter-spacing:0}
+  .sec-h p{margin-top:6px;color:var(--text-subtle);font-size:16px;line-height:24px;max-width:62ch}
+
+  /* board */
+  .board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+  .col{background:var(--surface-sunken);border-radius:8px;padding:8px;min-width:220px}
+  .col-h{display:flex;align-items:center;gap:8px;padding:6px 6px 10px;font-size:12px;font-weight:600;color:var(--text-subtle);text-transform:uppercase;letter-spacing:.02em}
+  .col-h .done{color:var(--green);margin-left:auto}
+  .lane{font-size:12px;font-weight:600;color:var(--text-subtlest);padding:4px 6px 6px;display:flex;align-items:center;gap:6px}
+  .icard{background:var(--surface-raised);border-radius:6px;box-shadow:var(--shadow-raised);padding:10px 12px;margin-bottom:8px;transition:background .15s,transform .15s}
+  .icard:hover{background:var(--surface-sunken)}
+  [data-theme="dark"] .icard:hover{background:#2C333A}
+  .icard .sum{font-size:14px;line-height:20px;color:var(--text)}
+  .icard .ft{margin-top:10px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-subtlest)}
+  .icard .ft .key{font-weight:500}
+  .icard .ft .sp{flex:1}
+  .itype{width:16px;height:16px;border-radius:3px;display:grid;place-items:center;flex:none}
+  .itype svg{width:10px;height:10px;stroke:#fff;stroke-width:3;fill:none}
+  .t-story{background:#22A06B}.t-task{background:#388BFF}.t-epic{background:#8270DB}.t-launch{background:#E56910}
+
+  /* project cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .pcard{background:var(--surface-raised);border-radius:8px;box-shadow:var(--shadow-raised);overflow:hidden;transition:box-shadow .2s}
+  .pcard:hover{box-shadow:var(--shadow-overlay)}
+  .pcard .banner{height:8px}
+  .pc-h{display:flex;gap:12px;align-items:center;padding:20px 20px 0}
+  .pc-h .tt{flex:1;min-width:0}
+  .pc-h b{display:block;font-family:var(--display);font-size:20px;line-height:24px;font-weight:700;color:var(--text)}
+  [data-theme="dark"] .pc-h b{color:#DEE4EA}
+  .pc-h .tt span{display:block;color:var(--text-subtle);margin-top:2px}
+  .pc-b{padding:16px 20px 0}
+  .fld{margin-top:14px}
+  .fld:first-child{margin-top:0}
+  .fld h4{font-size:12px;font-weight:600;color:var(--text-subtlest);margin-bottom:4px}
+  .fld p{color:var(--text-subtle);font-size:14px;line-height:22px}
+  .chk{list-style:none;display:grid;gap:6px}
+  .chk li{display:grid;grid-template-columns:18px 1fr;gap:8px;color:var(--text-subtle)}
+  .chk li svg{width:16px;height:16px;color:var(--green);margin-top:2px}
+  .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .pcard.open .more{grid-template-rows:1fr}
+  .more>div{overflow:hidden}
+  .more-in{padding:0 20px;display:grid;gap:14px}
+  .more-in>:first-child{margin-top:14px}
+  .pc-a{padding:16px 20px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .xbtn svg{transition:transform .25s}
+  .pcard.open .xbtn svg{transform:rotate(180deg)}
+
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;background:var(--surface-raised);border-radius:8px;box-shadow:var(--shadow-raised);overflow:hidden}
+  .tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--text-subtlest);padding:10px 16px;border-bottom:2px solid var(--border)}
+  .tbl td{padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl tbody tr{cursor:pointer;transition:background .1s}
+  .tbl tbody tr:hover{background:var(--neutral)}
+  .tbl .nm{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--text)}
+  .tbl .nm small{display:block;font-weight:400;color:var(--text-subtlest);font-size:12px}
+  .tbl a.ext{color:var(--link);display:inline-flex;align-items:center;gap:4px;font-weight:500}
+  .tbl a.ext:hover{text-decoration:underline}
+
+  /* media */
+  .media h4{font-size:12px;font-weight:600;color:var(--text-subtlest);margin-bottom:6px}
+  .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tile{position:relative;aspect-ratio:1;background:var(--surface-sunken);border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:6px;color:inherit;box-shadow:var(--shadow-raised)}
+  .tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .tile:hover img,.tile:hover video{transform:scale(1.03)}
+  .tile .vi{position:absolute;top:8px;right:8px;width:22px;height:22px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+  .tile .del{position:absolute;top:6px;left:6px;font-size:12px;font-weight:500;height:24px;padding:0 8px;border-radius:3px;border:0;background:#172B4D;color:#fff;cursor:pointer;opacity:0;transition:opacity .15s;z-index:3}
+  .tile:hover .del,.tile .del:focus,.tile .del.arm{opacity:1}
+  .tile .del.arm{background:var(--red)}
+  .add{box-shadow:none;border:2px dashed var(--border-bold);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text-subtle);font-weight:500}
+  .add:hover{border-color:var(--brand);color:var(--brand);background:var(--selected)}
+  .add span:first-child{font-size:24px;line-height:1}
+  .busy{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-subtlest);cursor:default}
+  .busy::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--brand),transparent);animation:sh 1.1s linear infinite}
+  @keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .mnote{margin-top:6px;font-size:12px;color:var(--text-subtlest)}
+  .mnote.err{color:var(--red-text)}
+  .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 8px;background:linear-gradient(transparent,rgba(9,30,66,.8));color:#fff;font-size:13px;font-weight:500;text-align:left;pointer-events:none}
+  .tile.titled .thumb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:14px;text-align:left;pointer-events:none;background:linear-gradient(150deg,#0C66E4,#5E4DB2);color:#fff;transition:opacity .25s;overflow:hidden}
+  .tile.titled .thumb::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:#F5CD47;opacity:.9}
+  .tile.titled .thumb::after{content:"";position:absolute;left:-20px;bottom:-20px;width:70px;height:70px;border-radius:0 70px 0 0;background:#1D9AAA;opacity:.55}
+  .tile.titled .tk{position:absolute;top:12px;left:14px;z-index:1}
+  .tile.titled .tk{display:inline-flex;height:16px;padding:0 4px;border-radius:3px;font-size:11px;font-weight:700;background:rgba(255,255,255,.22);color:#fff;line-height:16px}
+  .tile.titled .tt{position:relative;z-index:1;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,21px);line-height:1.15}
+  .tile.titled .tln{position:relative;z-index:1;height:3px;width:26px;border-radius:2px;background:#fff;opacity:.8}
+  .tile.titled .vi{display:none}
+  .tile.titled:hover .thumb{opacity:0}
+  .tile.titled .play{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow-overlay);transition:transform .2s}
+  .tile.titled .play svg{width:16px;height:16px;fill:#0C66E4;margin-left:2px}
+  .tile.titled:hover .play{transform:scale(1.08)}
+
+  /* carousel */
+  .vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+  .vnav{display:flex;gap:4px}
+  .vbtn{width:32px;height:32px;border-radius:3px;border:0;background:var(--neutral);color:var(--text-subtle);cursor:pointer;display:grid;place-items:center;font-size:18px}
+  .vbtn:hover{background:var(--neutral-hover)}
+  .vtitle{width:100%;max-width:420px;margin-bottom:12px;font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:3px;padding:6px 8px;outline:none}
+  .vtitle:focus{border-color:var(--border-focus)}
+  .mgrid.reels{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+  .mgrid.reels:focus{outline:none}
+  .mgrid.reels>*{flex:0 0 clamp(160px,19vw,200px);min-width:0;aspect-ratio:9/16;scroll-snap-align:start;border-radius:8px}
+
+  /* experience */
+  .exp{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+  .act{background:var(--surface-raised);border-radius:8px;box-shadow:var(--shadow-raised)}
+  .ai{display:grid;grid-template-columns:48px 1fr auto;gap:14px;padding:18px 20px}
+  .ai+.ai{border-top:1px solid var(--border)}
+  .ai b{display:block;font-size:16px;line-height:22px;font-weight:600;color:var(--text)}
+  .ai .sub{color:var(--text-subtle)}
+  .ai .desc{margin-top:8px;color:var(--text-subtle);line-height:22px;max-width:62ch}
+  .ai .tags{margin-top:10px}
+  .smart{margin-top:10px;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 8px;border-radius:3px;background:var(--surface);box-shadow:var(--shadow-raised);color:var(--link);font-weight:500;font-size:13px}
+  .smart:hover{background:var(--neutral)}
+  .panel{background:var(--surface-sunken);border-radius:8px;padding:20px}
+  .panel h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px}
+  .panel p{color:var(--text-subtle);line-height:22px}
+  .panel .tags{margin-top:6px}
+  .panel+.panel{margin-top:12px}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:var(--surface);border-radius:6px;padding:12px;box-shadow:var(--shadow-raised)}
+  .stat b{display:block;font-family:var(--display);font-size:22px;line-height:28px;font-weight:700;color:var(--brand)}
+  .stat span{font-size:12px;color:var(--text-subtle)}
+
+  /* contact banner */
+  .cta{position:relative;overflow:hidden;margin-top:72px;background:linear-gradient(120deg,#0C66E4,#0055CC 50%,#5E4DB2);color:#fff;border-radius:12px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .cta h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.15;max-width:18ch;position:relative}
+  .cta p{margin-top:10px;opacity:.88;font-size:16px;line-height:24px;max-width:46ch;position:relative}
+  .cta .btn{position:relative;background:#fff;color:#0C66E4}
+  .cta .btn:hover{background:#E9F2FF}
+  .cta .c1{position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:#F5CD47;opacity:.9}
+  .cta .c2{position:absolute;right:160px;bottom:-50px;width:120px;height:120px;border-radius:120px 0 0 0;background:#1D9AAA;opacity:.8}
+  .cta .c3{position:absolute;left:40%;top:20px;width:18px;height:18px;border-radius:50%;background:#CD519D}
+  footer{padding:32px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--text-subtlest)}
+  footer a{color:var(--link)}
+
+  /* overlays */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(9,30,66,.88);display:none;align-items:center;justify-content:center}
+  .lb.on{display:flex}
+  .lb-stage{max-width:min(92vw,1100px);max-height:84vh;display:flex}
+  .lb-stage img,.lb-stage video{max-width:100%;max-height:84vh;border-radius:8px;display:block}
+  .lb button{position:absolute;background:rgba(255,255,255,.16);border:0;color:#fff;width:40px;height:40px;border-radius:3px;cursor:pointer;font-size:18px;display:grid;place-items:center}
+  .lb button:hover{background:rgba(255,255,255,.28)}
+  .lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;transform:translateY(-50%)}.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+  .lb .cnt{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff}
+  .adm{position:fixed;inset:0;z-index:60;background:rgba(9,30,66,.54);display:none;align-items:center;justify-content:center;padding:24px}
+  .adm.on{display:flex}
+  .admbox{width:100%;max-width:400px;background:var(--surface-raised);border-radius:3px;padding:24px;display:grid;gap:12px;box-shadow:var(--shadow-overlay)}
+  .admbox h3{font-size:20px;line-height:24px;font-weight:500;color:var(--text)}
+  .admbox input{font:inherit;color:var(--text);background:var(--surface-sunken);border:2px solid var(--border);border-radius:3px;padding:8px;outline:none}
+  .admbox input:focus{border-color:var(--border-focus);background:var(--surface)}
+  .admbox .row{display:flex;gap:8px;justify-content:flex-end}
+  .admbox button{height:32px;padding:0 12px;border-radius:3px;border:0;background:var(--neutral);color:var(--text-subtle);font-weight:500;cursor:pointer}
+  .admbox button.pri{background:var(--brand);color:#fff}
+  .admmsg{font-size:12px;color:var(--red-text);min-height:16px}
+  .ownbar{position:fixed;left:24px;bottom:24px;z-index:30;display:none;align-items:center;gap:12px;background:var(--surface-raised);color:var(--text);border-radius:3px;padding:12px 12px 12px 16px;box-shadow:var(--shadow-overlay);border-left:3px solid var(--green)}
+  .ownbar.on{display:flex}
+  .ownbar button{height:28px;padding:0 10px;border-radius:3px;border:0;background:var(--neutral);color:var(--text-subtle);font-weight:500;cursor:pointer}
+
+  .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .nl{display:none}
+    .search{width:auto;flex:1;max-width:none}
+    .hero .container{grid-template-columns:1fr;padding-top:40px;padding-bottom:48px}
+    .stage{height:360px;max-width:460px;width:100%;margin:0 auto}
+    .grid2,.exp{grid-template-columns:1fr}
+    .board{grid-template-columns:repeat(4,240px)}
+  }
+  @media(max-width:600px){
+    .container{padding:0 16px}
+    .search{display:none}
+    .nav .sp{display:block}
+    .hero p.lead{font-size:16px;line-height:24px}
+    .stage{height:330px}
+    .portrait{width:170px;height:170px;right:50%;transform:translateX(50%);top:70px}
+    .s1{width:230px;height:230px;right:50%;transform:translateX(60%)}
+    .f1{left:0;top:6px;width:200px}.f2{left:auto;right:0;bottom:0;width:200px}
+    #profileBox .mnote{right:auto;left:0;top:300px}
+    .cta{padding:32px 24px}
+    .mgrid{grid-template-columns:repeat(2,1fr)}
+    .ai{grid-template-columns:40px 1fr;padding:16px}
+    .ai>.loz,.ai>span:last-child:not(.sq-av){grid-column:2}
+    .pc-h,.pc-b,.pc-a{padding-left:16px;padding-right:16px}
+    .more-in{padding:0 16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="container">
+  <a class="logo" href="#top"><span class="sq">SD</span>Sid Dev</a>
+  <a class="nl" href="#projects" data-s="projects">Projects</a>
+  <a class="nl" href="#board" data-s="board">Lifecycle board</a>
+  <a class="nl" href="#professional" data-s="professional">Professional</a>
+  <a class="nl" href="#videos" data-s="videos" id="navVideos" hidden>PM explained</a>
+  <a class="nl" href="#experience" data-s="experience">Experience</a>
+  <span class="sp"></span>
+  <div class="search" role="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the portfolio" autocomplete="off"><ul class="sugg" id="sugg" hidden></ul></div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark theme"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="btn primary" href="#contact">Contact</a>
+  <span class="mini-av"><img src="sid-round.webp" alt=""></span>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="container">
+  <div class="rv">
+    <div class="breadcrumbs"><span>Portfolio</span><span>Product management</span><span>Sid Dev</span></div>
+    <span class="loz bold success">Open to APM roles</span>
+    <h1 class="hero-head" style="margin-top:14px">Hi, I'm Sid.<br>I turn <span class="hl">user problems</span><br>into shipped products.</h1>
+    <p class="lead">Aspiring Product Manager at Tata Consultancy Services, Kochi. A background in UI/UX design and business development, now building AI-native products end to end.</p>
+    <div class="actions"><a class="btn primary lg" href="#projects">View my work <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn default lg" href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">Connect on LinkedIn <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+    <div class="meta"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kochi, Kerala, India</span><span><svg class="i" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>BITSoM · PM with Gen &amp; Agentic AI</span></div>
+  </div>
+  <div class="stage rv" aria-hidden="false">
+    <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span><span class="shape s5"></span><span class="shape s6"></span>
+    <div class="portrait" id="photo"><img src="sid-round.webp" alt="Sid Dev" width="480" height="480"><span class="presence" title="Available"></span>
+      <button class="btn default photo-btn" id="photoBtn" type="button">Change photo</button><input type="file" id="photoInput" accept="image/*" hidden></div>
+    <div id="profileBox" data-p="profile"><p class="mnote"></p></div>
+    <div class="float f1"><div class="l1">The Veedu is live in Kochi</div><div class="l2"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span>VEEDU<span class="sp"></span><span class="loz success">Live</span><span class="sq-av sm bg-blue">TV</span></div></div>
+    <div class="float f2"><div class="l1">Aalayam: go-to-market plan</div><div class="l2"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span>AAL<span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div>
+  </div>
+</div></div>
+
+<div class="container">
+  <!-- projects -->
+  <section id="projects">
+    <div class="sec-h rv"><div><span class="h-over">Real world</span><h2>Passion projects <small>(BITS methodology)</small></h2><p>Products I built and run end to end, from the user problem to a live launch.</p></div></div>
+    <div class="grid2">
+      <article class="pcard rv"><div class="banner bg-blue"></div>
+        <div class="pc-h"><span class="sq-av lg bg-blue">TV</span><div class="tt"><b>The Veedu</b><span>Verified homes &amp; serviced apartments for city renters</span></div><span class="loz success">Live</span></div>
+        <div class="pc-b"><div class="fld"><h4>Problem</h4><p>Renting in a new city means scrolling through unverified listings, stale availability and booking fees, often while you're already under pressure. Owners lose a cut to large platforms and never speak to the people staying with them.</p></div></div>
+        <div class="more"><div><div class="more-in">
+          <div class="fld"><h4>How it works</h4><ul class="chk">
+            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Every home is checked before it's listed</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Enter your dates and see only what's ready now</span></li>
+            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Real distances to hospitals, transport and landmarks</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Talk to the host on WhatsApp, with no booking fees</span></li>
+            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hosts manage their listings from a dashboard</span></li></ul></div>
+          <div class="fld"><h4>Product decisions</h4><p>Started as hospital-adjacent stays, then widened to anyone renting in the city. Built mobile-first with QR code entry, and a brand voice of safety, care and peace. Launched in Kochi.</p></div>
+          <div class="tags"><span class="tag c-blue">Supabase</span><span class="tag c-purple">GitHub Pages</span><span class="tag c-teal">Renter + Host</span><span class="tag c-green">WhatsApp</span><span class="tag">Mobile-first</span></div>
+          <div class="media" data-p="the-veedu" hidden><h4>Media</h4><div class="mgrid"></div><p class="mnote"></p></div>
+        </div></div></div>
+        <div class="pc-a"><a class="btn primary" href="https://sidharthdev21-sudo.github.io/the-veedu" target="_blank" rel="noopener">Open live app <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Show details</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      </article>
+      <article class="pcard rv"><div class="banner bg-orange"></div>
+        <div class="pc-h"><span class="sq-av lg bg-orange">AA</span><div class="tt"><b>Aalayam by Anamika</b><span>D2C women's fashion · Shopify</span></div><span class="loz success">Live</span></div>
+        <div class="pc-b"><div class="fld"><h4>Opportunity</h4><p>Comfortable co-ords and sarees in sizes L to 3XL, under ₹1,700, for women aged 20 to 45.</p></div></div>
+        <div class="more"><div><div class="more-in">
+          <div class="fld"><h4>Decisions</h4><ul class="chk">
+            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Chose Shopify over Dukaan and WooCommerce</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>SKU system: AAL-TYPE-COLOR-SIZE</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>UX and conversion audit, then go-to-market</span></li></ul></div>
+          <div class="tags"><span class="tag c-orange">Shopify</span><span class="tag c-purple">D2C</span><span class="tag c-green">GTM</span></div>
+          <div class="media" data-p="aalayam" hidden><h4>Media</h4><div class="mgrid"></div><p class="mnote"></p></div>
+        </div></div></div>
+        <div class="pc-a"><a class="btn primary" href="https://aalayambyanamika.com" target="_blank" rel="noopener">Visit store <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Show details</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- board -->
+  <section id="board">
+    <div class="sec-h rv"><div><span class="h-over">How I work</span><h2>Product lifecycle board</h2><p>Both products, moved from discovery to launch, shown as a Jira-style board.</p></div></div>
+    <div class="board rv"><div class="col"><div class="col-h">Discover<span class="badge">2</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Renters in a new city can't trust listings, availability or fees</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Comfortable co-ords and sarees in L–3XL, under ₹1,700</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Define<span class="badge">2</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Widen from hospital-only stays to everyone renting in the city</div><div class="ft"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Choose Shopify over Dukaan and WooCommerce</div><div class="ft"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Build<span class="badge">4</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Mobile-first app on Supabase + GitHub Pages</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="icard"><div class="sum">Verified homes, live availability, WhatsApp contact</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">SKU system AAL-TYPE-COLOR-SIZE</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div><div class="icard"><div class="sum">UX and conversion audit of the store</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Launch<span class="badge">2</span><span class="done"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Live in Kochi, with QR code entry</div><div class="ft"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="loz success">Done</span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Store live; Instagram test, then go-to-market</div><div class="ft"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div></div></div>
+  </section>
+
+  <!-- professional -->
+  <section id="professional">
+    <div class="sec-h rv"><div><span class="h-over">Industry</span><h2>Professional Product development &amp; deployment portfolio <small>(TCS and Mitsogo)</small></h2></div></div>
+    <table class="tbl rv">
+      <thead><tr><th>Product</th><th>Company</th><th>Area</th><th></th></tr></thead>
+      <tbody>
+        <tr data-href="https://www.hexnode.com/"><td><span class="nm"><span class="sq-av bg-teal">HX</span><span>Hexnode<small>Unified endpoint management</small></span></span></td><td>Mitsogo Technologies</td><td><span class="loz new">Product design</span></td><td style="text-align:right"><a class="ext" href="https://www.hexnode.com/" target="_blank" rel="noopener">hexnode.com <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></td></tr>
+        <tr data-href="https://sidharthdev21.wixsite.com/myproductstory/projects"><td><span class="nm"><span class="sq-av bg-purple">CS</span><span>Case studies<small>Product development &amp; deployment write-ups</small></span></span></td><td>TCS and Mitsogo</td><td><span class="loz progress">Case studies</span></td><td style="text-align:right"><a class="ext" href="https://sidharthdev21.wixsite.com/myproductstory/projects" target="_blank" rel="noopener">Open <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PM explained -->
+  <section id="videos" hidden>
+    <div class="media vblock" data-p="pm-videos">
+      <div class="sec-h vh rv in"><div><span class="h-over">Learning in public</span><h2>Product management, explained <small>(photos &amp; videos)</small></h2></div>
+        <div class="vnav"><button type="button" class="vbtn" data-d="-1" aria-label="Scroll left">‹</button><button type="button" class="vbtn" data-d="1" aria-label="Scroll right">›</button></div></div>
+      <input type="text" class="vtitle" maxlength="140" placeholder="Title (optional; videos use the file name if left blank)" hidden>
+      <div class="mgrid reels" tabindex="0" aria-label="Product management photos and videos"></div>
+      <p class="mnote"></p>
+    </div>
+  </section>
+
+  <!-- experience -->
+  <section id="experience">
+    <div class="sec-h rv"><div><span class="h-over">Journey</span><h2>Experience</h2><p>I came to product from two directions: designing interfaces and selling them. Design taught me to start with the user; business development taught me a product only matters if someone chooses it.</p></div></div>
+    <div class="exp">
+      <div class="act rv">
+        <div class="ai"><span class="sq-av lg bg-blue">TCS</span><div><b>Aspiring Product Manager</b><span class="sub">Tata Consultancy Services · Kochi</span></div><span class="loz success">Current</span></div>
+        <div class="ai"><span class="sq-av lg bg-magenta">BS</span><div><b>Product Management with Generative &amp; Agentic AI (Course)</b><span class="sub">BITSoM</span></div><span class="loz new">Course</span></div>
+        <div class="ai"><span class="sq-av lg bg-teal">MT</span><div><b>Product Design Consultant</b><span class="sub">Mitsogo Technologies · Kochi</span><br><a class="smart" href="https://www.hexnode.com/" target="_blank" rel="noopener"><span class="sq-av sm bg-teal">HX</span>Hexnode · Unified endpoint management <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><span></span></div>
+        <div class="ai"><span class="sq-av lg bg-orange">NE</span><div><b>Business Development</b><span class="sub">Notion EGM · Marketing</span>
+          <p class="desc">Led a small team. Cold calls and in-person pitches to win brand collaborations, then planned the marketing activities and designed the marketing collateral.</p>
+          <div class="tags"><span class="tag">Brand partnerships</span><span class="tag">Sales outreach</span><span class="tag">Campaign planning</span><span class="tag">Collateral design</span><span class="tag">Team lead</span></div></div><span></span></div>
+      </div>
+      <aside class="rv">
+        <div class="panel"><h3>At a glance</h3><div class="stat-row"><div class="stat"><b>2</b><span>Live products</span></div><div class="stat"><b>4</b><span>Roles &amp; programmes</span></div></div></div>
+        <div class="panel"><h3>Skills</h3><div class="tags"><span class="tag c-blue">Product discovery</span><span class="tag c-purple">UI/UX</span><span class="tag c-teal">Agentic AI</span><span class="tag c-green">Prototyping</span><span class="tag c-orange">Go-to-market</span><span class="tag">Business development</span></div></div>
+        <div class="panel"><h3>Background</h3><p>UI/UX design and business development, now applying product management with generative and agentic AI.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <div class="cta rv" id="contact"><span class="c1"></span><span class="c2"></span><span class="c3"></span>
+    <div><h2>Let's build something people use.</h2><p>I'm looking for an Associate Product Manager role where I can own problems end to end. Happy to walk you through any of these projects.</p></div>
+    <a class="btn lg" href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">Connect on LinkedIn <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  </div>
+  <footer><span>© 2026 Sid Dev · Kochi, India</span><a href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">LinkedIn</a></footer>
+</div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>
+  <div class="lb-stage"></div><span class="cnt mono"></span>
+</div>
+
+<div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Owner sign in">
+  <form class="admbox" id="admForm">
+    <h3>Owner sign in</h3>
+    <input type="email" id="admEmail" placeholder="Email" autocomplete="username" required>
+    <input type="password" id="admPass" placeholder="Password" autocomplete="current-password" required>
+    <span class="admmsg" id="admMsg"></span>
+    <div class="row"><button type="button" id="admCancel">Cancel</button><button type="submit" class="pri">Sign in</button></div>
+  </form>
+</div>
+<div class="ownbar" id="ownbar"><span>Owner mode</span><button id="signOut">Sign out</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// theme
+(function(){const root=document.documentElement;let t='light';
+  try{t=localStorage.getItem('sid-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+  const btn=document.getElementById('themeBtn'),moon=btn.innerHTML,sun='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const set=v=>{root.dataset.theme=v;btn.innerHTML=v==='dark'?sun:moon;try{localStorage.setItem('sid-theme',v)}catch(e){}};set(t);
+  document.getElementById('themeBtn').onclick=()=>set(root.dataset.theme==='dark'?'light':'dark');})();
+// nav scroll-spy
+(function(){const links=[...document.querySelectorAll('.nl[data-s]')];
+  const f=()=>{let cur='';links.forEach(l=>{const el=document.getElementById(l.dataset.s);if(el&&!el.hidden&&el.getBoundingClientRect().top<120)cur=l.dataset.s});links.forEach(l=>l.classList.toggle('on',l.dataset.s===cur))};
+  addEventListener('scroll',f,{passive:true});f();})();
+// search
+(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion shopify store'],['Lifecycle board','Section','#board','board jira discover define build launch'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['PM explained','Media','#videos','videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
+  const q=document.getElementById('q'),ul=document.getElementById('sugg');let sel=0,res=[];
+  const draw=()=>{ul.replaceChildren();res.forEach((r,i)=>{const li=document.createElement('li');if(i===sel)li.className='on';const a=document.createElement('span');a.textContent=r[0];const b=document.createElement('small');b.textContent=r[1];li.append(a,b);li.onmousedown=e=>{e.preventDefault();go(r)};ul.append(li)});ul.hidden=!res.length};
+  const go=r=>{ul.hidden=true;q.value='';q.blur();const t=document.querySelector(r[2]);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth'})};
+  q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();sel=0;res=v?items.filter(r=>(r[0]+' '+r[3]).toLowerCase().includes(v)):items.slice();draw()});
+  q.addEventListener('focus',()=>{if(!q.value){res=items.slice();sel=0;draw()}});
+  q.addEventListener('blur',()=>setTimeout(()=>ul.hidden=true,120));
+  q.addEventListener('keydown',e=>{if(ul.hidden)return;if(e.key==='ArrowDown'){sel=Math.min(sel+1,res.length-1);draw();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);draw();e.preventDefault()}if(e.key==='Enter'&&res[sel]){go(res[sel]);e.preventDefault()}if(e.key==='Escape'){ul.hidden=true;q.blur()}});
+  addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});})();
+// table rows open links
+document.querySelectorAll('.tbl tr[data-href]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(tr.dataset.href,'_blank','noopener')}));
+// card details
+document.querySelectorAll('.xbtn').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.pcard'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Hide details':'Show details'}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// profile photo
+document.addEventListener('media:loaded',e=>{const {byP,pub}=e.detail,l=byP.profile||[],m=l[l.length-1];if(m){document.querySelector('#photo img').src=pub(m.path);document.querySelector('.mini-av img').src=pub(m.path)}});
+document.getElementById('photoBtn').onclick=()=>document.getElementById('photoInput').click();
+document.getElementById('photoInput').onchange=e=>{const f=[...e.target.files].filter(x=>x.type.startsWith('image/'));e.target.value='';if(f.length&&window.__sbUpload)window.__sbUpload(document.getElementById('profileBox'),f.slice(0,1))};
+
+// ===== Media grid backed by Supabase =====
+(function(){
+  const SUPABASE_URL='https://yyuyrlimfcnzmduycmue.supabase.co';
+  const SUPABASE_KEY='sb_publishable_EwJsSzSEAbNXd9YnZL6TCA_6JopQix6';
+  const BUCKET='portfolio-media', MAX=50*1024*1024;
+  if(!window.supabase) return;
+  const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const blocks=[...document.querySelectorAll('.media')];
+  const byP={}, pending={}; let isAdmin=false;
+  const pub=path=>sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  const note=(b,m,err)=>{const n=b.querySelector('.mnote');n.textContent=m||'';n.classList.toggle('err',!!err)};
+
+  function render(){
+    for(const b of blocks){
+      const p=b.dataset.p, list=byP[p]||[], grid=b.querySelector('.mgrid'), only=b.dataset.only, reel=grid.classList.contains('reels');
+      b.hidden=!(list.length||isAdmin);
+      const pnl=b.closest('#videos'); if(pnl){pnl.hidden=b.hidden; const t=document.getElementById('navVideos'); if(t) t.hidden=b.hidden;}
+      const vt=b.querySelector('.vtitle'); if(vt) vt.hidden=!isAdmin;
+      grid.replaceChildren();
+      list.forEach((m,i)=>{
+        const t=document.createElement('div'); t.className='tile'+(reel?' reel':''); t.tabIndex=0; t.setAttribute('role','button');
+        t.setAttribute('aria-label',m.title?m.title:(m.kind==='video'?'Video ':'Photo ')+(i+1));
+        if(m.kind==='video'){
+          const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='metadata'; v.loop=true; v.src=pub(m.path)+'#t=0.1';
+          t.addEventListener('mouseenter',()=>v.play().catch(()=>{})); t.addEventListener('mouseleave',()=>v.pause());
+          const vi=document.createElementNS('http://www.w3.org/2000/svg','svg'); vi.setAttribute('viewBox','0 0 24 24'); vi.setAttribute('class','vi');
+          vi.innerHTML='<path d="M7 4l13 8-13 8z" fill="#fff"/>'; t.append(v,vi);
+        }else{
+          const im=document.createElement('img'); im.loading='lazy'; im.alt=''; im.src=pub(m.path); t.append(im);
+        }
+        if(m.title&&m.kind!=='video'){const c=document.createElement('div');c.className='cap';c.textContent=m.title;t.append(c)}
+        else if(m.title){
+          t.classList.add('titled');
+          const th=document.createElement('div'); th.className='thumb';
+          const k=document.createElement('span'); k.className='tk'; k.textContent=m.kind==='video'?'VIDEO':'IMAGE';
+          const tt=document.createElement('span'); tt.className='tt'; tt.textContent=m.title;
+          const ln=document.createElement('span'); ln.className='tln';
+          th.append(k,tt,ln);
+          if(m.kind==='video'){
+            const pb=document.createElement('span'); pb.className='play';
+            pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4a1 1 0 0 0 1.52.85l9.9-6.2a1 1 0 0 0 0-1.7l-9.9-6.2A1 1 0 0 0 8.5 5.8z"/></svg>';
+            th.append(pb);
+          }
+          t.append(th);
+        }
+        t.addEventListener('click',e=>{if(!e.target.closest('.del'))openLb(p,i)});
+        t.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===t)openLb(p,i)});
+        if(isAdmin){
+          const d=document.createElement('button'); d.className='del'; d.type='button'; d.textContent='Remove';
+          d.addEventListener('click',async e=>{
+            e.stopPropagation();
+            if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='Confirm?';setTimeout(()=>{d.classList.remove('arm');d.textContent='Remove'},3000);return}
+            d.disabled=true; d.textContent='…';
+            const {error}=await sb.from('portfolio_media').delete().eq('id',m.id);
+            if(error){note(b,'Could not remove that item. Try again.',true);d.disabled=false;d.textContent='Remove';return}
+            await sb.storage.from(BUCKET).remove([m.path]);
+            await load();
+          });
+          t.append(d);
+        }
+        grid.append(t);
+      });
+      for(let k=0;k<(pending[p]||0);k++){const s=document.createElement('div');s.className='tile busy'+(reel?' reel':'');s.textContent='uploading';grid.append(s)}
+      if(isAdmin){
+        const lab=document.createElement('label'); lab.className='tile add'+(reel?' reel':'');
+        const plus=document.createElement('span'); plus.textContent='+';
+        const txt=document.createElement('span'); txt.textContent=only==='video'?'Add video':'Add photos / videos';
+        const inp=document.createElement('input'); inp.type='file'; inp.accept=only==='video'?'video/*':'image/*,video/*'; inp.multiple=true; inp.hidden=true;
+        inp.addEventListener('change',()=>{upload(b,[...inp.files]); inp.value=''});
+        lab.append(plus,txt,inp); grid.append(lab);
+      }
+    }
+  }
+
+  async function load(){
+    const {data,error}=await sb.from('portfolio_media').select('id,project,path,kind,title,created_at').order('created_at',{ascending:true});
+    if(error){blocks.forEach(b=>isAdmin&&note(b,'Could not load media.',true));return}
+    for(const k in byP) delete byP[k];
+    (data||[]).forEach(r=>{(byP[r.project]=byP[r.project]||[]).push(r)});
+    render(); if(lb.classList.contains('on')) show();
+    document.dispatchEvent(new CustomEvent('media:loaded',{detail:{byP,pub,isAdmin}}));
+  }
+
+  async function upload(b,files){
+    const p=b.dataset.p; note(b,''); const bad=[];
+    const good=files.filter(f=>{
+      if(!/^(image|video)\//.test(f.type)){bad.push(f.name+' (not a photo or video)');return false}
+      if(b.dataset.only==='video'&&!f.type.startsWith('video/')){bad.push(f.name+' (videos only here)');return false}
+      if(f.size>MAX){bad.push(f.name+' (over 50 MB)');return false}
+      return true});
+    const vt=b.querySelector('.vtitle'); const title=vt&&vt.value.trim()?vt.value.trim().slice(0,140):null;
+    const fromName=f=>f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,140)||null;
+    const titleFor=f=>{
+      if(title) return good.length===1?title:title+' ('+(good.indexOf(f)+1)+')';
+      return f.type.startsWith('video/')?fromName(f):null;
+    };
+    pending[p]=(pending[p]||0)+good.length; render();
+    for(const f of good){
+      const ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
+      const path=p+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.'+ext;
+      const up=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type,cacheControl:'31536000',upsert:false});
+      if(up.error){bad.push(f.name+' (upload failed)');}
+      else{
+        const ins=await sb.from('portfolio_media').insert({project:p,path,kind:f.type.startsWith('video')?'video':'image',title:titleFor(f)});
+        if(ins.error){bad.push(f.name+' (could not save)'); await sb.storage.from(BUCKET).remove([path]);}
+      }
+      pending[p]--; await load();
+    }
+    if(vt&&good.length) vt.value='';
+    if(bad.length) note(b,'Skipped: '+bad.join(', '),true);
+  }
+
+  document.querySelectorAll('.vbtn').forEach(btn=>btn.addEventListener('click',()=>{
+    const g=btn.closest('.vblock').querySelector('.reels'); g.scrollBy({left:(+btn.dataset.d)*g.clientWidth*.8,behavior:'smooth'})}));
+  document.querySelectorAll('.reels').forEach(g=>g.addEventListener('keydown',e=>{
+    if(e.target!==g)return; if(e.key==='ArrowRight'){g.scrollBy({left:240,behavior:'smooth'})} if(e.key==='ArrowLeft'){g.scrollBy({left:-240,behavior:'smooth'})}}));
+
+  // Lightbox
+  const lb=document.getElementById('lb'),stage=lb.querySelector('.lb-stage'),cnt=lb.querySelector('.cnt');
+  let cur={p:null,i:0};
+  function show(){
+    const list=byP[cur.p]||[]; if(!list.length){closeLb();return}
+    cur.i=(cur.i+list.length)%list.length; const m=list[cur.i]; stage.replaceChildren();
+    let el;
+    if(m.kind==='video'){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.src=pub(m.path)}
+    else{el=document.createElement('img');el.alt='';el.src=pub(m.path)}
+    stage.append(el); cnt.textContent=(m.title?m.title+'  ·  ':'')+(cur.i+1)+' / '+list.length;
+    lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=list.length>1?'':'none';
+  }
+  function openLb(p,i){cur={p,i};lb.classList.add('on');document.body.style.overflow='hidden';show();lb.querySelector('.x').focus()}
+  function closeLb(){lb.classList.remove('on');stage.replaceChildren();document.body.style.overflow=''}
+  lb.querySelector('.x').onclick=closeLb;
+  lb.querySelector('.pv').onclick=()=>{cur.i--;show()};
+  lb.querySelector('.nx').onclick=()=>{cur.i++;show()};
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')closeLb(); if(e.key==='ArrowLeft'){cur.i--;show()} if(e.key==='ArrowRight'){cur.i++;show()}});
+
+  // Owner sign-in: open with #admin in the URL
+  const adm=document.getElementById('adm'),form=document.getElementById('admForm'),msg=document.getElementById('admMsg'),bar=document.getElementById('ownbar');
+  function openAdm(){adm.classList.add('on');document.getElementById('admEmail').focus()}
+  function closeAdm(){adm.classList.remove('on');msg.textContent='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname)}
+  document.getElementById('admCancel').onclick=closeAdm;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); msg.textContent='';
+    const {error}=await sb.auth.signInWithPassword({email:document.getElementById('admEmail').value.trim(),password:document.getElementById('admPass').value});
+    if(error){msg.textContent='Sign-in failed. Check your email and password.';return}
+    document.getElementById('admPass').value='';
+    await refreshAdmin();
+    if(!isAdmin){msg.textContent='Signed in, but this account is not the portfolio owner.';await sb.auth.signOut();return}
+    closeAdm();
+  });
+  document.getElementById('signOut').onclick=async()=>{await sb.auth.signOut();isAdmin=false;bar.classList.remove('on');render()};
+  async function refreshAdmin(){
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session){isAdmin=false}
+    else{const {data}=await sb.from('portfolio_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();isAdmin=!!data}
+    bar.classList.toggle('on',isAdmin); document.body.classList.toggle('is-owner',isAdmin); render();
+  }
+  function checkHash(){if(location.hash==='#admin')openAdm()}
+  addEventListener('hashchange',checkHash);
+
+  window.__sbUpload=(el,files)=>upload(el,files);
+  render();
+  refreshAdmin().then(load); checkHash();
+})();
+</script>
+</body>
+</html>

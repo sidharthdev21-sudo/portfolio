@@ -255,9 +255,12 @@
   .vbtn:hover{background:var(--neutral-hover)}
   .vtitle{width:100%;max-width:420px;margin-bottom:12px;font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:3px;padding:6px 8px;outline:none}
   .vtitle:focus{border-color:var(--border-focus)}
-  .mgrid.reels{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+  .mgrid.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:2px}
   .mgrid.reels:focus{outline:none}
-  .mgrid.reels>*{flex:0 0 clamp(260px,32vw,360px);min-width:0;aspect-ratio:16/9;scroll-snap-align:start;border-radius:8px}
+  .mgrid.reels>*{min-width:0;aspect-ratio:16/9;border-radius:8px}
+  #videos .vnav{display:none}
+  @media(max-width:900px){.mgrid.reels{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.mgrid.reels{grid-template-columns:1fr}}
 
   /* experience */
   .exp{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
@@ -352,7 +355,7 @@
   <a class="nl" href="#projects" data-s="projects">Projects</a>
   <a class="nl" href="#board" data-s="board">Lifecycle board</a>
   <a class="nl" href="#professional" data-s="professional">Professional</a>
-  <a class="nl" href="#videos" data-s="videos" id="navVideos" hidden>PM explained</a>
+  <a class="nl" href="#videos" data-s="videos" id="navVideos" hidden>Product concepts</a>
   <a class="nl" href="#experience" data-s="experience">Experience</a>
   <span class="sp"></span>
   <div class="search" role="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the portfolio" autocomplete="off"><ul class="sugg" id="sugg" hidden></ul></div>
@@ -435,7 +438,7 @@
   <!-- PM explained -->
   <section id="videos" hidden>
     <div class="media vblock" data-p="pm-videos">
-      <div class="sec-h vh rv in"><div><span class="h-over">Learning in public</span><h2>Product management, explained <small>(photos &amp; videos)</small></h2></div>
+      <div class="sec-h vh rv in"><div><span class="h-over">Learning in public</span><h2>Product concepts <small>(photos &amp; videos)</small></h2></div>
         <div class="vnav"><button type="button" class="vbtn" data-d="-1" aria-label="Scroll left">‹</button><button type="button" class="vbtn" data-d="1" aria-label="Scroll right">›</button></div></div>
       <input type="text" class="vtitle" maxlength="140" placeholder="Title (optional; videos use the file name if left blank)" hidden>
       <div class="mgrid reels" tabindex="0" aria-label="Product management photos and videos"></div>
@@ -501,7 +504,7 @@
   const f=()=>{let cur='';links.forEach(l=>{const el=document.getElementById(l.dataset.s);if(el&&!el.hidden&&el.getBoundingClientRect().top<120)cur=l.dataset.s});links.forEach(l=>l.classList.toggle('on',l.dataset.s===cur))};
   addEventListener('scroll',f,{passive:true});f();})();
 // search
-(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion shopify store'],['Lifecycle board','Section','#board','board jira discover define build launch go to market gtm iterate'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['PM explained','Media','#videos','videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
+(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion shopify store'],['Lifecycle board','Section','#board','board jira discover define build launch go to market gtm iterate'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['Product concepts','Media','#videos','product concepts videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
   const q=document.getElementById('q'),ul=document.getElementById('sugg');let sel=0,res=[];
   const draw=()=>{ul.replaceChildren();res.forEach((r,i)=>{const li=document.createElement('li');if(i===sel)li.className='on';const a=document.createElement('span');a.textContent=r[0];const b=document.createElement('small');b.textContent=r[1];li.append(a,b);li.onmousedown=e=>{e.preventDefault();go(r)};ul.append(li)});ul.hidden=!res.length};
   const go=r=>{ul.hidden=true;q.value='';q.blur();const t=document.querySelector(r[2]);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth'})};

@@ -2,9 +2,25 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sid Dev — Product Manager</title>
-<meta name="description" content="Sid Dev — Aspiring Product Manager in Kochi, India. Passion projects, professional product work and product management content.">
+<meta name="description" content="Sid Dev — Product Manager in Kochi, India. Passion projects (The Veedu, Aalayam), professional product work and product concepts.">
+<link rel="canonical" href="https://sidharthdev21-sudo.github.io/portfolio/">
+<meta name="theme-color" content="#0C66E4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sidharthdev21-sudo.github.io/portfolio/">
+<meta property="og:title" content="Sid Dev — Product Manager">
+<meta property="og:description" content="Turning user problems into shipped products. Passion projects, professional work and product concepts.">
+<meta property="og:image" content="https://sidharthdev21-sudo.github.io/portfolio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sid Dev — Product Manager">
+<meta name="twitter:description" content="Turning user problems into shipped products.">
+<meta name="twitter:image" content="https://sidharthdev21-sudo.github.io/portfolio/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -318,6 +334,27 @@
   .ownbar.on{display:flex}
   .ownbar button{height:28px;padding:0 10px;border-radius:3px;border:0;background:var(--neutral);color:var(--text-subtle);font-weight:500;cursor:pointer}
 
+
+  /* mobile menu */
+  .menu-btn{display:none}
+  .mmenu{background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-overlay)}
+  .mmenu .container{display:flex;flex-direction:column;align-items:stretch;height:auto;gap:0;padding-top:6px;padding-bottom:10px}
+  .mmenu a{padding:12px 4px;font-size:16px;font-weight:500;color:var(--text);border-bottom:1px solid var(--border)}
+  .mmenu a:last-child{border-bottom:0}
+  @media(max-width:980px){.menu-btn{display:grid}}
+  @media(min-width:981px){.mmenu{display:none!important}}
+  /* table → stacked cards on phones */
+  @media(max-width:640px){
+    .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+    .tbl thead{display:none}
+    .tbl tr{padding:14px 16px;border-bottom:1px solid var(--border)}
+    .tbl tr:last-child{border-bottom:0}
+    .tbl td{padding:3px 0;border:0;text-align:left!important}
+    .tbl td:nth-child(2){color:var(--text-subtle);padding-left:42px}
+    .tbl td:nth-child(3),.tbl td:nth-child(4){display:inline-block;width:auto;padding-left:42px;margin-top:6px}
+    .tbl td:nth-child(4){padding-left:10px}
+  }
+
   .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
   .rv.in{opacity:1;transform:none}
 
@@ -360,9 +397,12 @@
   <span class="sp"></span>
   <div class="search" role="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the portfolio" autocomplete="off"><ul class="sugg" id="sugg" hidden></ul></div>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark theme"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="btn primary" href="#contact">Contact</a>
   <span class="mini-av"><img src="sid-round.webp" alt=""></span>
-</div></header>
+</div>
+<nav class="mmenu" id="mmenu" hidden aria-label="Sections"><div class="container"><a href="#projects">Projects</a><a href="#board">Lifecycle board</a><a href="#professional">Professional</a><a href="#videos" id="mmVideos" hidden>Product concepts</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+</header>
 
 <main id="top">
 <div class="hero"><div class="container">
@@ -513,6 +553,13 @@
   q.addEventListener('blur',()=>setTimeout(()=>ul.hidden=true,120));
   q.addEventListener('keydown',e=>{if(ul.hidden)return;if(e.key==='ArrowDown'){sel=Math.min(sel+1,res.length-1);draw();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);draw();e.preventDefault()}if(e.key==='Enter'&&res[sel]){go(res[sel]);e.preventDefault()}if(e.key==='Escape'){ul.hidden=true;q.blur()}});
   addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});})();
+
+// mobile menu
+(function(){const b=document.getElementById('menuBtn'),m=document.getElementById('mmenu');
+  const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+  b.onclick=()=>set(m.hidden);m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  document.addEventListener('media:loaded',()=>{document.getElementById('mmVideos').hidden=document.getElementById('videos').hidden});})();
 // table rows open links
 document.querySelectorAll('.tbl tr[data-href]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(tr.dataset.href,'_blank','noopener')}));
 // card details

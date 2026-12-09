@@ -304,6 +304,9 @@
   .cta p{margin-top:10px;opacity:.88;font-size:16px;line-height:24px;max-width:46ch;position:relative}
   .cta .btn{position:relative;background:#fff;color:#0C66E4}
   .cta .btn:hover{background:#E9F2FF}
+  .cta-actions{position:relative;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .cta .btn.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+  .cta .btn.ghost:hover{background:rgba(255,255,255,.24)}
   .cta .c1{position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:#F5CD47;opacity:.9}
   .cta .c2{position:absolute;right:160px;bottom:-50px;width:120px;height:120px;border-radius:120px 0 0 0;background:#1D9AAA;opacity:.8}
   .cta .c3{position:absolute;left:40%;top:20px;width:18px;height:18px;border-radius:50%;background:#CD519D}
@@ -354,6 +357,22 @@
     .tbl td:nth-child(4){padding-left:10px}
   }
 
+
+  /* case-study blocks */
+  .role{display:flex;gap:8px;align-items:flex-start;background:var(--surface-sunken);border-radius:6px;padding:10px 12px;color:var(--text-subtle);line-height:20px;margin-bottom:14px}
+  .role svg{color:var(--brand);margin-top:2px}
+  .role b{color:var(--text);font-weight:600}
+  .results{border-left:3px solid var(--green);background:var(--green-subtle);border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:14px}
+  .results h4{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--green-text);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+  .results h4 svg{width:14px;height:14px}
+  .results ul{list-style:none;display:grid;gap:4px}
+  .results li{position:relative;padding-left:14px;color:var(--text);font-size:14px;line-height:21px}
+  .results li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .trade{list-style:none;display:grid;gap:10px}
+  .trade li{display:grid;gap:2px;padding:10px 12px;border-radius:6px;background:var(--surface-sunken)}
+  .trade b{font-weight:600;color:var(--text);font-size:14px}
+  .trade span{color:var(--text-subtle);font-size:13.5px}
+
   .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
   .rv.in{opacity:1;transform:none}
 
@@ -376,6 +395,8 @@
     .f1{left:0;top:6px;width:200px}.f2{left:auto;right:0;bottom:0;width:200px}
     #profileBox .mnote{right:auto;left:0;top:300px}
     .cta{padding:32px 24px}
+    .cta .c1{width:110px;height:110px;right:-50px;top:-50px}
+    .cta .c3{display:none}
     .mgrid{grid-template-columns:repeat(2,1fr)}
     .ai{grid-template-columns:40px 1fr;padding:16px}
     .ai>.loz,.ai>span:last-child:not(.sq-av){grid-column:2}
@@ -409,7 +430,7 @@
     <div class="breadcrumbs"><span>Portfolio</span><span>Product management</span><span>Sid Dev</span></div>
     <span class="loz bold success">Open to APM roles</span>
     <h1 class="hero-head" style="margin-top:14px">Hi, I'm Sid.<br>I turn <span class="hl">user problems</span><br>into shipped products.</h1>
-    <p class="lead">Aspiring Product Manager at Tata Consultancy Services, Kochi. A background in UI/UX design and business development, now building AI-native products end to end.</p>
+    <p class="lead">Aspiring Product Manager at Tata Consultancy Services, Kochi. A background in UI/UX design and business development, now applying generative and agentic AI to product work through BITSoM.</p>
     <div class="actions"><a class="btn primary lg" href="#projects">View my work <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn default lg" href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">Connect on LinkedIn <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
     <div class="meta"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kochi, Kerala, India</span><span><svg class="i" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>BITSoM · PM with Gen &amp; Agentic AI</span></div>
   </div>
@@ -418,7 +439,7 @@
     <div class="portrait" id="photo"><img src="sid-round.webp" alt="Sid Dev" width="480" height="480"><span class="presence" title="Available"></span>
       <button class="btn default photo-btn" id="photoBtn" type="button">Change photo</button><input type="file" id="photoInput" accept="image/*" hidden></div>
     <div id="profileBox" data-p="profile"><p class="mnote"></p></div>
-    <div class="float f1"><div class="l1">The Veedu is live in Kochi</div><div class="l2"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span>VEEDU<span class="sp"></span><span class="loz success">Live</span><span class="sq-av sm bg-blue">TV</span></div></div>
+    <div class="float f1"><div class="l1">The Veedu: live and iterating</div><div class="l2"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span>VEEDU<span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-blue">TV</span></div></div>
     <div class="float f2"><div class="l1">Aalayam: go-to-market plan</div><div class="l2"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span>AAL<span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div>
   </div>
 </div></div>
@@ -429,29 +450,52 @@
     <div class="sec-h rv"><div><span class="h-over">Real world</span><h2>Passion projects <small>(BITS methodology)</small></h2><p>Products I built and run end to end, from the user problem to a live launch.</p></div></div>
     <div class="grid2">
       <article class="pcard rv"><div class="banner bg-blue"></div>
-        <div class="pc-h"><span class="sq-av lg bg-blue">TV</span><div class="tt"><b>The Veedu</b><span>Verified homes &amp; serviced apartments for city renters</span></div><span class="loz progress">In progress</span></div>
-        <div class="pc-b"><div class="fld"><h4>Problem</h4><p>Renting in a new city means scrolling through unverified listings, stale availability and booking fees, often while you're already under pressure. Owners lose a cut to large platforms and never speak to the people staying with them.</p></div></div>
+        <div class="pc-h"><span class="sq-av lg bg-blue">TV</span><div class="tt"><b>The Veedu</b><span>Homestay &amp; stay discovery for Kerala, starting in Kochi</span></div><span class="loz progress">In progress</span></div>
+        <div class="pc-b">
+          <div class="role"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span><b>My role:</b> Founder &amp; product lead. Research, product design, build and launch, end to end.</span></div>
+          <div class="results"><h4><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Results so far</h4><ul>
+            <li>Live, mobile-first web app with guest search and a host dashboard</li>
+            <li>Completed a market and competitor scan that shaped the Kerala homestay focus</li></ul></div>
+          <div class="fld"><h4>Problem</h4><p>Finding a trustworthy place to stay means scrolling through unverified listings, stale availability and booking fees. Owners lose a cut to large platforms and never speak to their guests.</p></div>
+        </div>
         <div class="more"><div><div class="more-in">
           <div class="fld"><h4>How it works</h4><ul class="chk">
             <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Every home is checked before it's listed</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Enter your dates and see only what's ready now</span></li>
             <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Real distances to hospitals, transport and landmarks</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Talk to the host on WhatsApp, with no booking fees</span></li>
             <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hosts manage their listings from a dashboard</span></li></ul></div>
-          <div class="fld"><h4>Product decisions</h4><p>Started as hospital-adjacent stays, then widened to anyone renting in the city. Built mobile-first with QR code entry, and a brand voice of safety, care and peace. Launched in Kochi.</p></div>
-          <div class="tags"><span class="tag c-blue">Supabase</span><span class="tag c-purple">GitHub Pages</span><span class="tag c-teal">Renter + Host</span><span class="tag c-green">WhatsApp</span><span class="tag">Mobile-first</span></div>
-          <div class="media" data-p="the-veedu" hidden><h4>Media</h4><div class="mgrid"></div><p class="mnote"></p></div>
+          <div class="fld"><h4>Key decisions &amp; trade-offs</h4><ul class="trade">
+            <li><b>Widened from hospital-only stays to everyone.</b><span>Gave up a sharp niche message for a much bigger market.</span></li>
+            <li><b>GitHub Pages + Supabase instead of a custom backend.</b><span>Shipped fast at almost no cost; fewer server-side features for now.</span></li>
+            <li><b>WhatsApp contact instead of in-app payments.</b><span>No fees and more trust; harder to track every conversion.</span></li></ul></div>
+          <div class="fld"><h4>What's next</h4><p>Use the market scan to sharpen the Kerala homestay offer, then onboard the first hosts and guests.</p></div>
+          <div class="tags"><span class="tag c-blue">Supabase</span><span class="tag c-purple">GitHub Pages</span><span class="tag c-teal">Guest + Host</span><span class="tag c-green">WhatsApp</span><span class="tag">Mobile-first</span></div>
+          <div class="media" data-p="the-veedu" hidden><h4>Media</h4><div class="mgrid"></div>
         </div></div></div>
-        <div class="pc-a"><a class="btn primary" href="https://sidharthdev21-sudo.github.io/the-veedu" target="_blank" rel="noopener">Open live app <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Show details</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="pc-a"><a class="btn primary" href="https://sidharthdev21-sudo.github.io/the-veedu" target="_blank" rel="noopener">Open live app <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Read case study</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
       </article>
       <article class="pcard rv"><div class="banner bg-orange"></div>
         <div class="pc-h"><span class="sq-av lg bg-orange">AA</span><div class="tt"><b>Aalayam by Anamika</b><span>D2C women's fashion · Shopify</span></div><span class="loz progress">In progress</span></div>
-        <div class="pc-b"><div class="fld"><h4>Opportunity</h4><p>Comfortable co-ords and sarees in sizes L to 3XL, under ₹1,700, for women aged 20 to 45.</p></div></div>
+        <div class="pc-b">
+          <div class="role"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span><b>My role:</b> Product &amp; growth partner to the founder. Platform choice, catalogue system, listings and UX, store copy and go-to-market.</span></div>
+          <div class="results"><h4><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Results so far</h4><ul>
+            <li>Store live on Shopify with 9 products at launch</li>
+            <li>Customers praise the comfort and the quality of the fabric</li>
+            <li>An early Instagram test drew a good response, and now shapes the go-to-market plan</li></ul></div>
+          <div class="fld"><h4>Opportunity</h4><p>Comfortable co-ords and sarees in sizes L to 3XL, under ₹1,700, for women aged 20 to 45 who struggle to find honest fits at fair prices.</p></div>
+        </div>
         <div class="more"><div><div class="more-in">
-          <div class="fld"><h4>Decisions</h4><ul class="chk">
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Chose Shopify over Dukaan and WooCommerce</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>SKU system: AAL-TYPE-COLOR-SIZE</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>UX and conversion audit, then go-to-market</span></li></ul></div>
-          <div class="tags"><span class="tag c-orange">Shopify</span><span class="tag c-purple">D2C</span><span class="tag c-green">GTM</span></div>
-          <div class="media" data-p="aalayam" hidden><h4>Media</h4><div class="mgrid"></div><p class="mnote"></p></div>
+          <div class="fld"><h4>Key decisions &amp; trade-offs</h4><ul class="trade">
+            <li><b>Shopify over Dukaan and WooCommerce.</b><span>A monthly fee in exchange for speed, reliable checkout and apps.</span></li>
+            <li><b>One SKU system: AAL-TYPE-COLOR-SIZE.</b><span>A little setup upfront; every product, colour and size stays easy to manage.</span></li>
+            <li><b>Honest positioning, no "premium" or fake urgency.</b><span>Slower hype; builds trust with the target customer.</span></li></ul></div>
+          <div class="fld"><h4>What I did</h4><ul class="chk">
+            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ran the platform comparison and set up the store</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Built the catalogue and product listings</span></li>
+            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Audited UX and conversion across acquisition, retention and lifetime value</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Wrote store copy, including meta descriptions and the About page</span></li></ul></div>
+          <div class="fld"><h4>What's next</h4><p>Turn the Instagram test learnings into a repeatable go-to-market plan to grow sales.</p></div>
+          <div class="tags"><span class="tag c-orange">Shopify</span><span class="tag c-purple">D2C</span><span class="tag c-green">GTM</span><span class="tag">Instagram</span></div>
+          <div class="media" data-p="aalayam" hidden><h4>Media</h4><div class="mgrid"></div>
         </div></div></div>
-        <div class="pc-a"><a class="btn primary" href="https://aalayambyanamika.com" target="_blank" rel="noopener">Visit store <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Show details</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="pc-a"><a class="btn primary" href="https://aalayambyanamika.com" target="_blank" rel="noopener">Visit store <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Read case study</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
       </article>
     </div>
   </section>
@@ -459,7 +503,7 @@
   <!-- board -->
   <section id="board">
     <div class="sec-h rv"><div><span class="h-over">How I work</span><h2>Product lifecycle board</h2></div></div>
-    <div class="board rv"><div class="col"><div class="col-h">Discover<span class="badge">2</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Renters in a new city can't trust listings, availability or fees</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Comfortable co-ords and sarees in L–3XL, under ₹1,700</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Define<span class="badge">2</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Widen from hospital-only stays to everyone renting in the city</div><div class="ft"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Choose Shopify over Dukaan and WooCommerce</div><div class="ft"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Build<span class="badge">4</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Mobile-first app on Supabase + GitHub Pages</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="icard"><div class="sum">Verified homes, live availability, WhatsApp contact</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">SKU system AAL-TYPE-COLOR-SIZE</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div><div class="icard"><div class="sum">UX and conversion audit of the store</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Go to market<span class="badge">2</span><span class="done" hidden><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Live in Kochi, with QR code entry</div><div class="ft"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="loz success">Done</span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Store live; Instagram test, then go-to-market</div><div class="ft"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Iterate<span class="badge">3</span><span class="done"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Review the live app for mobile UX and technical issues</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Improve product listings and pages for conversion</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div><div class="icard"><div class="sum">Grow sales by building on the Instagram test results</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz new">Next</span><span class="sq-av sm bg-orange">AA</span></div></div></div></div>
+    <div class="board rv"><div class="col"><div class="col-h">Discover<span class="badge">2</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Renters in a new city can't trust listings, availability or fees</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Comfortable co-ords and sarees in L–3XL, under ₹1,700</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Define<span class="badge">2</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Widen from hospital-only stays to everyone renting in the city</div><div class="ft"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Choose Shopify over Dukaan and WooCommerce</div><div class="ft"><span class="itype t-epic"><svg viewBox="0 0 10 10"><path d="M6 1 2 6h3l-1 3 4-5H5z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Build<span class="badge">4</span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Mobile-first app on Supabase + GitHub Pages</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="icard"><div class="sum">Verified homes, live availability, WhatsApp contact</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">SKU system AAL-TYPE-COLOR-SIZE</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div><div class="icard"><div class="sum">UX and conversion audit of the store</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Go to market<span class="badge">2</span><span class="done" hidden><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Live in Kochi, with QR code entry</div><div class="ft"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="loz success">Live</span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Store live; Instagram test, then go-to-market</div><div class="ft"><span class="itype t-launch"><svg viewBox="0 0 10 10"><path d="M5 1c2 1 3 3 3 5l-3 2-3-2c0-2 1-4 3-5z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div></div><div class="col"><div class="col-h">Iterate<span class="badge">3</span><span class="done"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="lane"><span class="sq-av sm bg-blue">TV</span>The Veedu</div><div class="icard"><div class="sum">Review the live app for mobile UX and technical issues</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">VEEDU</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-blue">VE</span></div></div><div class="lane" style="margin-top:6px"><span class="sq-av sm bg-orange">AA</span>Aalayam</div><div class="icard"><div class="sum">Improve product listings and pages for conversion</div><div class="ft"><span class="itype t-task"><svg viewBox="0 0 10 10"><path d="M2 5l2 2 4-4"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz progress">In progress</span><span class="sq-av sm bg-orange">AA</span></div></div><div class="icard"><div class="sum">Grow sales by building on the Instagram test results</div><div class="ft"><span class="itype t-story"><svg viewBox="0 0 10 10"><path d="M3 1h4v8L5 7 3 9z" fill="#fff" stroke="none"/></svg></span><span class="key">AAL</span><span class="sp"></span><span class="loz new">Next</span><span class="sq-av sm bg-orange">AA</span></div></div></div></div>
   </section>
 
   <!-- professional -->
@@ -508,9 +552,9 @@
   <!-- contact -->
   <div class="cta rv" id="contact"><span class="c1"></span><span class="c2"></span><span class="c3"></span>
     <div><h2>Let's build something people use.</h2><p>I'm looking for an Associate Product Manager role where I can own problems end to end. Happy to walk you through any of these projects.</p></div>
-    <a class="btn lg" href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">Connect on LinkedIn <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-  </div>
-  <footer><span>© 2026 Sid Dev · Kochi, India</span><a href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">LinkedIn</a></footer>
+    <div class="cta-actions"><a class="btn lg" href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">Connect on LinkedIn <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  <a class="btn lg ghost" href="mailto:sidharthdev21@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> sidharthdev21@gmail.com</a></div></div>
+  <footer><span>© 2026 Sid Dev · Kochi, India · <a href="mailto:sidharthdev21@gmail.com">sidharthdev21@gmail.com</a></span><a href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">LinkedIn</a></footer>
 </div>
 </main>
 
@@ -562,7 +606,7 @@
 // table rows open links
 document.querySelectorAll('.tbl tr[data-href]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(tr.dataset.href,'_blank','noopener')}));
 // card details
-document.querySelectorAll('.xbtn').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.pcard'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Hide details':'Show details'}));
+document.querySelectorAll('.xbtn').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.pcard'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Hide case study':'Read case study'}));
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));

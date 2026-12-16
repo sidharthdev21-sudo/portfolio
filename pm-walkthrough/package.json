@@ -1,0 +1,25 @@
+{
+  "name": "pm-walkthrough",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "text": "tsx scripts/export-text.ts",
+    "stills": "tsx scripts/render-stills.ts",
+    "render": "npm run text && remotion render Walkthrough out/walkthrough.mp4"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

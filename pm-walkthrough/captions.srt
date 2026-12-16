@@ -1,0 +1,79 @@
+1
+00:00:00,400 --> 00:00:04,954
+One product, nine stages.
+
+2
+00:00:04,954 --> 00:00:11,600
+Here is where Claude can help at each one.
+
+3
+00:00:12,400 --> 00:00:16,568
+Three things to know.
+
+4
+00:00:16,568 --> 00:00:21,874
+Connectors bring in your data.
+
+5
+00:00:21,874 --> 00:00:27,432
+Skills teach Claude your method.
+
+6
+00:00:27,432 --> 00:00:31,600
+Plugins package both.
+
+7
+00:00:32,400 --> 00:00:37,089
+Start with the problem.
+
+8
+00:00:37,089 --> 00:00:46,600
+Ask for pains with sources, and mark what is still a guess.
+
+9
+00:00:47,400 --> 00:00:52,228
+Interview real people.
+
+10
+00:00:52,228 --> 00:01:01,600
+Claude drafts the questions and groups what you heard.
+
+11
+00:01:02,400 --> 00:01:16,600
+Study the market and find where you can be different.
+
+12
+00:01:17,400 --> 00:01:31,600
+Score the ideas, check the assumptions, then commit to an order.
+
+13
+00:01:32,400 --> 00:01:46,600
+Turn the top idea into a spec, then challenge it before anyone builds.
+
+14
+00:01:47,400 --> 00:02:01,600
+See it before you build it, and test it with users.
+
+15
+00:02:02,400 --> 00:02:10,815
+Claude Code plans, builds and tests.
+
+16
+00:02:10,815 --> 00:02:16,600
+You approve the plan.
+
+17
+00:02:17,400 --> 00:02:31,600
+Plan the audience, channels and calendar around one clear goal.
+
+18
+00:02:32,400 --> 00:02:46,600
+Measure what matters, and feed it back into discovery.
+
+19
+00:02:47,400 --> 00:02:55,008
+Start with one stage and one tool.
+
+20
+00:02:55,008 --> 00:03:04,600
+Check the facts, and keep the decisions yours.

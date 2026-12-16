@@ -1,0 +1,35 @@
+[0:00–0:12] Hook (12s)
+One product, nine stages. Here is where Claude can help at each one.
+
+[0:12–0:32] Building blocks (20s)
+Three things to know. Connectors bring in your data. Skills teach Claude your method. Plugins package both.
+
+[0:32–0:47] Stage 1: Discover (15s)
+Start with the problem. Ask for pains with sources, and mark what is still a guess.
+
+[0:47–1:02] Stage 2: User research (15s)
+Interview real people. Claude drafts the questions and groups what you heard.
+
+[1:02–1:17] Stage 3: Strategy (15s)
+Study the market and find where you can be different.
+
+[1:17–1:32] Stage 4: Prioritise (15s)
+Score the ideas, check the assumptions, then commit to an order.
+
+[1:32–1:47] Stage 5: Define (15s)
+Turn the top idea into a spec, then challenge it before anyone builds.
+
+[1:47–2:02] Stage 6: Design (15s)
+See it before you build it, and test it with users.
+
+[2:02–2:17] Stage 7: Build and test (15s)
+Claude Code plans, builds and tests. You approve the plan.
+
+[2:17–2:32] Stage 8: Launch (15s)
+Plan the audience, channels and calendar around one clear goal.
+
+[2:32–2:47] Stage 9: Measure (15s)
+Measure what matters, and feed it back into discovery.
+
+[2:47–3:05] Close (18s)
+Start with one stage and one tool. Check the facts, and keep the decisions yours.

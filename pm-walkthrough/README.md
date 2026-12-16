@@ -13,7 +13,12 @@ Remotion walkthrough, 1920x1080, 30 fps, 3:05. Example product: The Veedu.
 Everything on screen is in `src/content.ts`: scene lengths, tools, commands, prompts, narration, mock rows.
 Caption cues are derived from the narration, so `npm run render` keeps the video, `narration.txt` and `captions.srt` in sync.
 
-## Add your voice-over
+## Voice-over
+`public/voiceover.mp3` is currently an **AI voice draft** (Kokoro TTS, voice `af_heart`), placed so each line starts with its caption.
+It is only for checking pacing. Replace it with your own recording (same file name) and re-render.
+To regenerate the draft after editing narration: `npm run text`, then `KOKORO_DIR=/path/to/kokoro python3 scripts/ai-voice-draft.py`.
+
+### Add your own voice-over
 1. Read `narration.txt`; each block shows the scene's time window, e.g. `[0:32–0:47]`.
 2. Record one take per scene and keep each inside its window (or record it all in one go and line it up in an audio editor).
 3. Export a single file from 0:00 to 3:05 and save it in the `public/` folder as `voiceover.mp3`

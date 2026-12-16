@@ -15,8 +15,9 @@ import { StageScene } from './scenes/StageScene';
 import { C } from './theme';
 
 const cues = buildCues();
-/** Drop public/voiceover.mp3 (or .wav) in and it plays from 0:00. */
-const voiceover = ['voiceover.mp3', 'voiceover.wav'].find((n) => getStaticFiles().some((f) => f.name === n));
+/** Drop public/voiceover.mp3 (.wav, .m4a, .aac, .ogg; any capitalisation) in and it plays from 0:00. */
+export const VOICEOVER_RE = /^(audio\/)?voice[-_ ]?over\.(mp3|wav|m4a|aac|ogg)$/i;
+const voiceover = getStaticFiles().find((f) => VOICEOVER_RE.test(f.name))?.name;
 const starts = sceneStarts();
 
 const SceneBody: React.FC<{ scene: SceneDef; t: number }> = ({ scene, t }) => {

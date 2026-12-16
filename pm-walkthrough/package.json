@@ -6,7 +6,8 @@
     "studio": "remotion studio",
     "text": "tsx scripts/export-text.ts",
     "stills": "tsx scripts/render-stills.ts",
-    "render": "npm run text && remotion render Walkthrough out/walkthrough.mp4"
+    "render": "npm run text && npm run check && remotion render Walkthrough out/walkthrough.mp4",
+    "check": "tsx scripts/check-assets.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

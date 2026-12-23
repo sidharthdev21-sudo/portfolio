@@ -495,7 +495,7 @@
           <div class="tags"><span class="tag c-orange">Shopify</span><span class="tag c-purple">D2C</span><span class="tag c-green">GTM</span><span class="tag">Instagram</span></div>
           <div class="media" data-p="aalayam" hidden><h4>Media</h4><div class="mgrid"></div>
         </div></div></div>
-        <div class="pc-a"><a class="btn primary" href="https://aalayambyanamika.com" target="_blank" rel="noopener">Visit store <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Read case study</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="pc-a"><a class="btn primary" href="https://www.instagram.com/aalayambyanamika/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg> View on Instagram</a><button class="btn subtle xbtn" type="button" aria-expanded="false"><span>Read case study</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
       </article>
     </div>
   </section>
@@ -587,7 +587,7 @@
   const f=()=>{let cur='';links.forEach(l=>{const el=document.getElementById(l.dataset.s);if(el&&!el.hidden&&el.getBoundingClientRect().top<120)cur=l.dataset.s});links.forEach(l=>l.classList.toggle('on',l.dataset.s===cur))};
   addEventListener('scroll',f,{passive:true});f();})();
 // search
-(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion shopify store'],['Lifecycle board','Section','#board','board jira discover define build launch go to market gtm iterate'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['Product concepts','Media','#videos','product concepts videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
+(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion shopify store instagram'],['Lifecycle board','Section','#board','board jira discover define build launch go to market gtm iterate'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['Product concepts','Media','#videos','product concepts videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
   const q=document.getElementById('q'),ul=document.getElementById('sugg');let sel=0,res=[];
   const draw=()=>{ul.replaceChildren();res.forEach((r,i)=>{const li=document.createElement('li');if(i===sel)li.className='on';const a=document.createElement('span');a.textContent=r[0];const b=document.createElement('small');b.textContent=r[1];li.append(a,b);li.onmousedown=e=>{e.preventDefault();go(r)};ul.append(li)});ul.hidden=!res.length};
   const go=r=>{ul.hidden=true;q.value='';q.blur();const t=document.querySelector(r[2]);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth'})};

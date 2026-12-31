@@ -462,6 +462,7 @@
   .spark svg{width:110px;height:30px}
   .spark polyline{fill:none;stroke:var(--green);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260}
   .frame.on .spark polyline{animation:dr 1.2s 1.6s ease forwards}
+  .car.single .car-bar,.car.single .car-ctl{display:none}
   .car-bar{height:3px;background:var(--neutral)}
   .car-bar span{display:block;height:100%;width:0;background:var(--brand)}
   .car-ctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
@@ -624,40 +625,8 @@
       <p>How I take a problem from discovery to launch in sprints, keeping developers, designers, marketers, investors and users aligned.</p></div></div>
     <div class="car rv" id="car" role="region" aria-roledescription="carousel" aria-label="How I work">
       <div class="car-stage" id="carStage" aria-live="off">
-        <div class="slide img on" data-kind="img" aria-roledescription="slide" aria-label="1 of 7: Product management workflow"><img src="workflow-1.webp" alt="Product management workflow: portfolio management, market and product planning, new product development (market scanning, proposition, design, production, data strategy, testing and launch), then marketing, promotions, sales and customer feedback." width="2172" height="724"></div>
-        <div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="2 of 7: Understand the real problem">
-      <div class="fr-l"><span class="fr-step">Step 1 of 6 · Discover</span><h3>Understand the real problem</h3><ul><li style="--d:0.15s">Talk to users and scan the market</li><li style="--d:0.27s">Write the problem statement and hypotheses</li><li style="--d:0.39s">Agree on what success looks like</li></ul><div class="fr-tool"><span class="tool conf">Confluence</span><span>research notes, interview insights, problem brief</span></div></div>
-      <div class="fr-r" aria-hidden="true"><div class="v doc"><div class="doc-h"><b>Problem brief</b><span class="tool conf sm">Confluence</span></div>
-  <span class="ln w90"></span><span class="ln w70"></span><span class="ln w80"></span>
-  <div class="stickies"><span class="st y" style="--d:.5s">"Listings feel unverified"</span><span class="st p" style="--d:.7s">"Fees add up fast"</span><span class="st t" style="--d:.9s">"Need help nearby"</span></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh on" style="--c:#CD519D"><i>U</i>Users</span></div>
-    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="3 of 7: Shape and prioritise the backlog">
-      <div class="fr-l"><span class="fr-step">Step 2 of 6 · Define</span><h3>Shape and prioritise the backlog</h3><ul><li style="--d:0.15s">Break goals into epics and user stories</li><li style="--d:0.27s">Prioritise by impact vs effort</li><li style="--d:0.39s">Align founders and investors on the goal</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>epics, user stories, priorities</span></div></div>
-      <div class="fr-r" aria-hidden="true"><div class="v backlog"><div class="bl-h"><b>Backlog</b><span>Priority</span></div>
-  <div class="bl r" style="--d:.3s"><i class="ty epic"></i>Verified listings<span class="bar" style="--w:92%"></span></div>
-  <div class="bl r" style="--d:.45s"><i class="ty story"></i>Search by dates<span class="bar" style="--w:78%"></span></div>
-  <div class="bl r" style="--d:.6s"><i class="ty story"></i>WhatsApp contact<span class="bar" style="--w:64%"></span></div>
-  <div class="bl r" style="--d:.75s"><i class="ty task"></i>Host dashboard<span class="bar" style="--w:48%"></span></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
-    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="4 of 7: Plan the sprint together">
-      <div class="fr-l"><span class="fr-step">Step 3 of 6 · Plan</span><h3>Plan the sprint together</h3><ul><li style="--d:0.15s">Two-week sprints with a clear sprint goal</li><li style="--d:0.27s">Acceptance criteria on every story</li><li style="--d:0.39s">Developers and designers size the work</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>sprint board and estimates</span></div></div>
-      <div class="fr-r" aria-hidden="true"><div class="v sprint"><div class="sp-h"><b>Sprint board</b><span class="tool jira sm">Jira</span></div>
-  <div class="cols"><div class="col"><span>To do</span><i class="kc"></i><i class="kc"></i></div><div class="col"><span>In progress</span><i class="kc"></i></div><div class="col"><span>Done</span><i class="kc"></i></div><i class="kc mover"></i></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
-    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="5 of 7: Build, unblock, review">
-      <div class="fr-l"><span class="fr-step">Step 4 of 6 · Build</span><h3>Build, unblock, review</h3><ul><li style="--d:0.15s">Daily stand-ups to remove blockers</li><li style="--d:0.27s">Design and dev pair on each flow</li><li style="--d:0.39s">Demo working software at sprint review</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>live board, bugs and reviews</span></div></div>
-      <div class="fr-r" aria-hidden="true"><div class="v standup"><div class="ringwrap"><div class="ring"><span class="hub">Daily<br>stand-up</span>
-  <span class="av" style="--a:0deg;--c:#0C66E4">D</span><span class="av" style="--a:72deg;--c:#8270DB">D</span><span class="av" style="--a:144deg;--c:#1D9AAA">Q</span><span class="av" style="--a:216deg;--c:#0C66E4">D</span><span class="av" style="--a:288deg;--c:#172B4D">PM</span></div></div>
-  <div class="demo"><span class="loz success">Sprint review</span> working demo every 2 weeks</div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
-    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="6 of 7: Take it to market">
-      <div class="fr-l"><span class="fr-step">Step 5 of 6 · Launch</span><h3>Take it to market</h3><ul><li style="--d:0.15s">Positioning and launch plan with marketers</li><li style="--d:0.27s">Campaigns on the channels users already use</li><li style="--d:0.39s">Keep investors updated on progress</li></ul><div class="fr-tool"><span class="tool conf">Confluence</span><span>launch checklist, campaign plan, updates</span></div></div>
-      <div class="fr-r" aria-hidden="true"><div class="v launch"><div class="ck-h"><b>Launch checklist</b><span class="tool conf sm">Confluence</span></div>
-  <div class="ck" style="--d:.3s"><i></i>Positioning &amp; messaging</div><div class="ck" style="--d:.5s"><i></i>Landing page &amp; QR code</div>
-  <div class="ck" style="--d:.7s"><i></i>Instagram &amp; WhatsApp campaign</div><div class="ck" style="--d:.9s"><i></i>Investor update sent</div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh on" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
-    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="7 of 7: Measure, learn, repeat">
-      <div class="fr-l"><span class="fr-step">Step 6 of 6 · Iterate</span><h3>Measure, learn, repeat</h3><ul><li style="--d:0.15s">Collect customer feedback and usage signals</li><li style="--d:0.27s">Run a retrospective after every sprint</li><li style="--d:0.39s">Feed learnings back into the backlog</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>feedback turned into new backlog items</span></div></div>
-      <div class="fr-r" aria-hidden="true"><div class="v loop"><svg viewBox="0 0 240 150"><path class="lp" d="M60 75a50 50 0 1 1 0 .1"/><path class="lp2" d="M180 75a50 50 0 1 0 0 .1"/>
-  <text x="60" y="79" text-anchor="middle">Measure</text><text x="180" y="79" text-anchor="middle">Learn</text></svg>
-  <div class="spark"><svg viewBox="0 0 200 50"><polyline points="0,42 30,38 60,40 90,28 120,30 150,18 200,8"/></svg><span>Feedback → backlog</span></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh on" style="--c:#CD519D"><i>U</i>Users</span></div>
-    </div>
-      </div>
+        <div class="slide img on" data-kind="img" aria-roledescription="slide" aria-label="Product management workflow"><img src="workflow-1.webp" alt="Product management workflow: portfolio management, market and product planning, new product development (market scanning, proposition, design, production, data strategy, testing and launch), then marketing, promotions, sales and customer feedback." width="2172" height="724"></div>
+        </div>
       <div class="car-bar"><span id="carProg"></span></div>
       <div class="car-ctl">
         <button type="button" class="btn subtle" id="carPrev" aria-label="Previous slide">‹</button>
@@ -786,8 +755,8 @@ document.getElementById('ownerLink').addEventListener('click',e=>{e.preventDefau
     stage.querySelectorAll('.slide.up').forEach(s=>s.remove());
     (byP.workflow||[]).filter(m=>m.kind==='image').forEach(m=>{const d=document.createElement('div');d.className='slide img up';d.dataset.kind='img';d.setAttribute('aria-roledescription','slide');
       const im=document.createElement('img');im.src=pub(m.path);im.alt=m.title||'How I work slide';im.loading='lazy';d.append(im);stage.append(d)});
-    drawDots();go(Math.min(i,slides().length-1))});
-  setPlay(playing);drawDots();go(0);raf=requestAnimationFrame(tick);
+    drawDots();go(Math.min(i,slides().length-1));car.classList.toggle('single',slides().length<2)});
+  setPlay(playing);drawDots();go(0);car.classList.toggle('single',slides().length<2);raf=requestAnimationFrame(tick);
 })();
 // table rows open links
 document.querySelectorAll('.tbl tr[data-href]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(tr.dataset.href,'_blank','noopener')}));

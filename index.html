@@ -374,6 +374,109 @@
   .trade b{font-weight:600;color:var(--text);font-size:14px}
   .trade span{color:var(--text-subtle);font-size:13.5px}
 
+
+  /* ===== How I work carousel ===== */
+  body:not(.is-owner) .owner-only{display:none!important}
+  .owner-only{margin-top:16px;padding:14px;border:2px dashed var(--border);border-radius:8px}
+  .car{background:var(--surface-raised);border-radius:12px;box-shadow:var(--shadow-raised);overflow:hidden}
+  .car-stage{display:grid;position:relative}
+  .slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;display:flex}
+  .slide.on{opacity:1;visibility:visible}
+  .slide.img{align-items:center;justify-content:center;background:#F7F8FA;padding:16px}
+  [data-theme="dark"] .slide.img{background:#F1F2F4}
+  .slide.img img{width:100%;height:auto;max-height:440px;object-fit:contain;display:block;cursor:zoom-in}
+  .frame{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:18px 28px;padding:28px 32px 20px;min-height:420px;
+    background:radial-gradient(60% 80% at 100% 0%,rgba(12,102,228,.07),transparent 60%),var(--surface-raised)}
+  .fr-step{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+  .fr-l h3{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:8px 0 14px;color:var(--text)}
+  [data-theme="dark"] .fr-l h3{color:#DEE4EA}
+  .fr-l ul{list-style:none;display:grid;gap:9px}
+  .fr-l li{position:relative;padding-left:22px;color:var(--text-subtle);font-size:15px;line-height:22px}
+  .fr-l li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:10px;border-radius:3px;background:var(--brand);opacity:.85}
+  .fr-tool{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text-subtlest)}
+  .tool{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:4px;font-size:12px;font-weight:700;color:#fff}
+  .tool::before{content:"";width:10px;height:10px;border-radius:2px;background:rgba(255,255,255,.9)}
+  .tool.conf{background:#1868DB}.tool.jira{background:#0052CC}
+  .tool.sm{height:20px;font-size:10.5px;padding:0 7px}
+  .fr-r{display:flex;align-items:center;justify-content:center}
+  .fr-stk{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border)}
+  .fr-stk-l{font-size:12px;font-weight:600;color:var(--text-subtlest);margin-right:4px}
+  .sh{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 4px;border-radius:14px;font-size:12.5px;font-weight:500;color:var(--text-subtlest);background:var(--surface-sunken);opacity:.55;transition:all .4s}
+  .sh i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--text-subtlest)}
+  .sh.on{opacity:1;color:var(--text);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+  .sh.on i{background:var(--c)}
+  /* staged entrance when a frame becomes active */
+  .frame .fr-l>*,.frame li,.frame .v>*{opacity:0;transform:translateY(10px)}
+  .frame.on .fr-l>*,.frame.on .v>*{animation:fin .55s cubic-bezier(.2,.8,.2,1) forwards}
+  .frame.on .fr-l h3{animation-delay:.08s}.frame.on .fr-tool{animation-delay:.55s}
+  .frame.on li{animation:fin .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+  .frame.on .v>*{animation-delay:var(--d,.2s)}
+  @keyframes fin{to{opacity:1;transform:none}}
+  .v{width:100%;max-width:380px;background:var(--surface);border-radius:10px;box-shadow:var(--shadow-overlay);padding:16px;position:relative}
+  .doc-h,.bl-h,.sp-h,.ck-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--text)}
+  .bl-h span{font-size:11px;color:var(--text-subtlest)}
+  .ln{display:block;height:8px;border-radius:4px;background:var(--neutral);margin:8px 0}
+  .w90{width:90%}.w70{width:70%}.w80{width:80%}
+  .stickies{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .st{font-size:11.5px;padding:8px 10px;border-radius:4px;color:#172B4D;box-shadow:var(--shadow-raised);transform:rotate(-1.5deg)}
+  .st.y{background:#F8E6A0}.st.p{background:#DFD8FD;transform:rotate(1.5deg)}.st.t{background:#C6EDFB}
+  .bl{display:grid;grid-template-columns:16px 1fr 70px;gap:8px;align-items:center;padding:8px 6px;border-radius:4px;font-size:13px;color:var(--text)}
+  .bl+.bl{border-top:1px solid var(--border)}
+  .ty{width:14px;height:14px;border-radius:3px}.ty.epic{background:#8270DB}.ty.story{background:#22A06B}.ty.task{background:#388BFF}
+  .bar{height:6px;border-radius:3px;background:var(--neutral);position:relative;overflow:hidden}
+  .bar::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--brand);border-radius:3px}
+  .frame.on .bar::after{animation:barw .9s .5s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes barw{to{width:var(--w)}}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:relative}
+  .cols .col{min-width:0}
+  .col{background:var(--surface-sunken);border-radius:6px;padding:6px;min-height:110px;display:flex;flex-direction:column;gap:6px}
+  .col span{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-subtlest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kc{display:block;height:22px;border-radius:4px;background:var(--surface-raised);box-shadow:var(--shadow-raised)}
+  .kc.mover{position:absolute;width:calc((100% - 12px)/3 - 12px);left:6px;top:84px;background:var(--selected);box-shadow:inset 0 0 0 2px var(--brand)}
+  .frame.on .kc.mover{animation:move 3.2s .8s ease-in-out forwards}
+  @keyframes move{0%{left:6px;opacity:1}45%{left:calc((100% - 12px)/3 + 12px);top:52px}85%,100%{left:calc(2*(100% - 12px)/3 + 18px);top:52px;background:var(--green-subtle);box-shadow:inset 0 0 0 2px var(--green);opacity:1}}
+  .standup{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .ring{position:relative;width:200px;height:200px;border-radius:50%;border:2px dashed var(--border-bold)}
+  .frame.on .ring{animation:spin 24s linear infinite}
+  .frame.on .ring .av,.frame.on .ring .hub{animation:spin 24s linear infinite reverse}
+  .ring .av{animation:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hub{position:absolute;inset:50px;border-radius:50%;background:var(--selected);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:700;color:var(--brand)}
+  .av{position:absolute;left:calc(50% + 100px*cos(var(--a)) - 17px);top:calc(50% + 100px*sin(var(--a)) - 17px);width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+  .demo{font-size:12.5px;color:var(--text-subtle);display:flex;gap:8px;align-items:center}
+  .ck{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:13px;color:var(--text)}
+  .ck i{width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--border-bold);position:relative}
+  .frame.on .ck i{animation:tick .3s forwards;animation-delay:calc(var(--d) + .5s)}
+  @keyframes tick{to{background:var(--green);box-shadow:none}}
+  .ck i::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
+  .frame.on .ck i::after{animation:tk .2s forwards;animation-delay:calc(var(--d) + .7s)}
+  @keyframes tk{to{opacity:1}}
+  .loop svg{width:100%;height:auto;display:block}
+  .lp,.lp2{fill:none;stroke-width:3;stroke-dasharray:320;stroke-dashoffset:320}
+  .lp{stroke:#0C66E4}.lp2{stroke:#8270DB}
+  .frame.on .lp{animation:dr 1.4s .4s ease forwards}.frame.on .lp2{animation:dr 1.4s 1s ease forwards}
+  @keyframes dr{to{stroke-dashoffset:0}}
+  .loop text{font:600 13px var(--sans);fill:var(--text)}
+  .spark{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--text-subtle)}
+  .spark svg{width:110px;height:30px}
+  .spark polyline{fill:none;stroke:var(--green);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260}
+  .frame.on .spark polyline{animation:dr 1.2s 1.6s ease forwards}
+  .car-bar{height:3px;background:var(--neutral)}
+  .car-bar span{display:block;height:100%;width:0;background:var(--brand)}
+  .car-ctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
+  .car-ctl .btn{font-size:18px;min-width:36px}
+  .car-play{font-size:12px!important;letter-spacing:-1px}
+  .car-dots{display:flex;gap:6px}
+  .car-dots button{width:8px;height:8px;border-radius:4px;border:0;background:var(--border-bold);opacity:.5;cursor:pointer;padding:0;transition:all .3s}
+  .car-dots button[aria-selected="true"]{width:24px;background:var(--brand);opacity:1}
+  @media(max-width:760px){
+    .frame{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:22px 18px 16px;min-height:0}
+    .fr-r{order:2}.fr-stk{order:3}
+    .v{max-width:none}
+    .ring{width:170px;height:170px}.hub{inset:42px}.av{left:calc(50% + 85px*cos(var(--a)) - 17px);top:calc(50% + 85px*sin(var(--a)) - 17px)}
+  }
+  @media(prefers-reduced-motion:reduce){.frame .fr-l>*,.frame li,.frame .v>*{opacity:1;transform:none}.bar::after{width:var(--w)}.lp,.lp2,.spark polyline{stroke-dashoffset:0}}
+
   .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
   .rv.in{opacity:1;transform:none}
 
@@ -412,6 +515,7 @@
   <a class="logo" href="#top"><span class="sq">SD</span>Sid Dev</a>
   <a class="nl" href="#projects" data-s="projects">Projects</a>
   <a class="nl" href="#professional" data-s="professional">Professional</a>
+  <a class="nl" href="#workflow" data-s="workflow">How I work</a>
   <a class="nl" href="#videos" data-s="videos" id="navVideos" hidden>Product concepts</a>
   <a class="nl" href="#experience" data-s="experience">Experience</a>
   <span class="sp"></span>
@@ -421,7 +525,7 @@
   <a class="btn primary" href="#contact">Contact</a>
   <span class="mini-av"><img src="sid-round.webp" alt=""></span>
 </div>
-<nav class="mmenu" id="mmenu" hidden aria-label="Sections"><div class="container"><a href="#projects">Projects</a><a href="#professional">Professional</a><a href="#videos" id="mmVideos" hidden>Product concepts</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav class="mmenu" id="mmenu" hidden aria-label="Sections"><div class="container"><a href="#projects">Projects</a><a href="#professional">Professional</a><a href="#workflow">How I work</a><a href="#videos" id="mmVideos" hidden>Product concepts</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 </header>
 
 <main id="top">
@@ -513,6 +617,57 @@
 
 
 
+  <!-- workflow -->
+  <section id="workflow">
+    <div class="sec-h rv"><div><span class="h-over">How I work</span><h2>From problem to launch, the agile way <small>(Atlassian)</small></h2>
+      <p>How I take a problem from discovery to launch in sprints, keeping developers, designers, marketers, investors and users aligned.</p></div></div>
+    <div class="car rv" id="car" role="region" aria-roledescription="carousel" aria-label="How I work">
+      <div class="car-stage" id="carStage" aria-live="off">
+        <div class="slide img on" data-kind="img" aria-roledescription="slide" aria-label="1 of 7: Product management workflow"><img src="workflow-1.webp" alt="Product management workflow: portfolio management, market and product planning, new product development (market scanning, proposition, design, production, data strategy, testing and launch), then marketing, promotions, sales and customer feedback." width="2172" height="724"></div>
+        <div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="2 of 7: Understand the real problem">
+      <div class="fr-l"><span class="fr-step">Step 1 of 6 · Discover</span><h3>Understand the real problem</h3><ul><li style="--d:0.15s">Talk to users and scan the market</li><li style="--d:0.27s">Write the problem statement and hypotheses</li><li style="--d:0.39s">Agree on what success looks like</li></ul><div class="fr-tool"><span class="tool conf">Confluence</span><span>research notes, interview insights, problem brief</span></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v doc"><div class="doc-h"><b>Problem brief</b><span class="tool conf sm">Confluence</span></div>
+  <span class="ln w90"></span><span class="ln w70"></span><span class="ln w80"></span>
+  <div class="stickies"><span class="st y" style="--d:.5s">"Listings feel unverified"</span><span class="st p" style="--d:.7s">"Fees add up fast"</span><span class="st t" style="--d:.9s">"Need help nearby"</span></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh on" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="3 of 7: Shape and prioritise the backlog">
+      <div class="fr-l"><span class="fr-step">Step 2 of 6 · Define</span><h3>Shape and prioritise the backlog</h3><ul><li style="--d:0.15s">Break goals into epics and user stories</li><li style="--d:0.27s">Prioritise by impact vs effort</li><li style="--d:0.39s">Align founders and investors on the goal</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>epics, user stories, priorities</span></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v backlog"><div class="bl-h"><b>Backlog</b><span>Priority</span></div>
+  <div class="bl r" style="--d:.3s"><i class="ty epic"></i>Verified listings<span class="bar" style="--w:92%"></span></div>
+  <div class="bl r" style="--d:.45s"><i class="ty story"></i>Search by dates<span class="bar" style="--w:78%"></span></div>
+  <div class="bl r" style="--d:.6s"><i class="ty story"></i>WhatsApp contact<span class="bar" style="--w:64%"></span></div>
+  <div class="bl r" style="--d:.75s"><i class="ty task"></i>Host dashboard<span class="bar" style="--w:48%"></span></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="4 of 7: Plan the sprint together">
+      <div class="fr-l"><span class="fr-step">Step 3 of 6 · Plan</span><h3>Plan the sprint together</h3><ul><li style="--d:0.15s">Two-week sprints with a clear sprint goal</li><li style="--d:0.27s">Acceptance criteria on every story</li><li style="--d:0.39s">Developers and designers size the work</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>sprint board and estimates</span></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v sprint"><div class="sp-h"><b>Sprint board</b><span class="tool jira sm">Jira</span></div>
+  <div class="cols"><div class="col"><span>To do</span><i class="kc"></i><i class="kc"></i></div><div class="col"><span>In progress</span><i class="kc"></i></div><div class="col"><span>Done</span><i class="kc"></i></div><i class="kc mover"></i></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="5 of 7: Build, unblock, review">
+      <div class="fr-l"><span class="fr-step">Step 4 of 6 · Build</span><h3>Build, unblock, review</h3><ul><li style="--d:0.15s">Daily stand-ups to remove blockers</li><li style="--d:0.27s">Design and dev pair on each flow</li><li style="--d:0.39s">Demo working software at sprint review</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>live board, bugs and reviews</span></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v standup"><div class="ringwrap"><div class="ring"><span class="hub">Daily<br>stand-up</span>
+  <span class="av" style="--a:0deg;--c:#0C66E4">D</span><span class="av" style="--a:72deg;--c:#8270DB">D</span><span class="av" style="--a:144deg;--c:#1D9AAA">Q</span><span class="av" style="--a:216deg;--c:#0C66E4">D</span><span class="av" style="--a:288deg;--c:#172B4D">PM</span></div></div>
+  <div class="demo"><span class="loz success">Sprint review</span> working demo every 2 weeks</div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="6 of 7: Take it to market">
+      <div class="fr-l"><span class="fr-step">Step 5 of 6 · Launch</span><h3>Take it to market</h3><ul><li style="--d:0.15s">Positioning and launch plan with marketers</li><li style="--d:0.27s">Campaigns on the channels users already use</li><li style="--d:0.39s">Keep investors updated on progress</li></ul><div class="fr-tool"><span class="tool conf">Confluence</span><span>launch checklist, campaign plan, updates</span></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v launch"><div class="ck-h"><b>Launch checklist</b><span class="tool conf sm">Confluence</span></div>
+  <div class="ck" style="--d:.3s"><i></i>Positioning &amp; messaging</div><div class="ck" style="--d:.5s"><i></i>Landing page &amp; QR code</div>
+  <div class="ck" style="--d:.7s"><i></i>Instagram &amp; WhatsApp campaign</div><div class="ck" style="--d:.9s"><i></i>Investor update sent</div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh on" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="7 of 7: Measure, learn, repeat">
+      <div class="fr-l"><span class="fr-step">Step 6 of 6 · Iterate</span><h3>Measure, learn, repeat</h3><ul><li style="--d:0.15s">Collect customer feedback and usage signals</li><li style="--d:0.27s">Run a retrospective after every sprint</li><li style="--d:0.39s">Feed learnings back into the backlog</li></ul><div class="fr-tool"><span class="tool jira">Jira</span><span>feedback turned into new backlog items</span></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v loop"><svg viewBox="0 0 240 150"><path class="lp" d="M60 75a50 50 0 1 1 0 .1"/><path class="lp2" d="M180 75a50 50 0 1 0 0 .1"/>
+  <text x="60" y="79" text-anchor="middle">Measure</text><text x="180" y="79" text-anchor="middle">Learn</text></svg>
+  <div class="spark"><svg viewBox="0 0 200 50"><polyline points="0,42 30,38 60,40 90,28 120,30 150,18 200,8"/></svg><span>Feedback → backlog</span></div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh on" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div>
+      </div>
+      <div class="car-bar"><span id="carProg"></span></div>
+      <div class="car-ctl">
+        <button type="button" class="btn subtle" id="carPrev" aria-label="Previous slide">‹</button>
+        <div class="car-dots" id="carDots" role="tablist" aria-label="Choose slide"></div>
+        <button type="button" class="btn subtle" id="carNext" aria-label="Next slide">›</button>
+        <button type="button" class="btn subtle car-play" id="carPlay" aria-label="Pause slideshow">❚❚</button>
+      </div>
+    </div>
+    <div class="media owner-only" data-p="workflow" hidden><h4>Your extra carousel slides (only you see this panel)</h4><div class="mgrid"></div><p class="mnote"></p></div>
+  </section>
+
   <!-- PM explained -->
   <section id="videos" hidden>
     <div class="media vblock" data-p="pm-videos">
@@ -582,7 +737,7 @@
   const f=()=>{let cur='';links.forEach(l=>{const el=document.getElementById(l.dataset.s);if(el&&!el.hidden&&el.getBoundingClientRect().top<120)cur=l.dataset.s});links.forEach(l=>l.classList.toggle('on',l.dataset.s===cur))};
   addEventListener('scroll',f,{passive:true});f();})();
 // search
-(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion store instagram co-ords sarees'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['Product concepts','Media','#videos','product concepts videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
+(function(){const items=[['The Veedu','Project','#projects','veedu rental homes city kochi'],['Aalayam by Anamika','Project','#projects','aalayam fashion store instagram co-ords sarees'],['Hexnode','Professional','#professional','hexnode mitsogo endpoint'],['Case studies','Professional','#professional','case studies tcs archive'],['How I work','Section','#workflow','how i work agile scrum jira confluence atlassian sprint stakeholders process'],['Product concepts','Media','#videos','product concepts videos photos pm explained'],['Experience','Section','#experience','experience tcs bitsom mitsogo notion egm skills'],['Contact','Section','#contact','contact linkedin hire']];
   const q=document.getElementById('q'),ul=document.getElementById('sugg');let sel=0,res=[];
   const draw=()=>{ul.replaceChildren();res.forEach((r,i)=>{const li=document.createElement('li');if(i===sel)li.className='on';const a=document.createElement('span');a.textContent=r[0];const b=document.createElement('small');b.textContent=r[1];li.append(a,b);li.onmousedown=e=>{e.preventDefault();go(r)};ul.append(li)});ul.hidden=!res.length};
   const go=r=>{ul.hidden=true;q.value='';q.blur();const t=document.querySelector(r[2]);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth'})};
@@ -599,6 +754,40 @@
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   document.addEventListener('media:loaded',()=>{document.getElementById('mmVideos').hidden=document.getElementById('videos').hidden});})();
 document.getElementById('ownerLink').addEventListener('click',e=>{e.preventDefault();if(window.__openAdm)window.__openAdm()});
+
+// ===== How I work carousel =====
+(function(){
+  const car=document.getElementById('car'),stage=document.getElementById('carStage'),dots=document.getElementById('carDots'),prog=document.getElementById('carProg'),playBtn=document.getElementById('carPlay');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,playing=!reduce,paused=false,inView=false,t0=0,raf=0;
+  const slides=()=>[...stage.querySelectorAll('.slide')];
+  const dur=()=>{const s=slides()[i];return s&&s.dataset.kind==='img'?7000:6500};
+  function drawDots(){dots.replaceChildren();slides().forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Slide '+(k+1));b.setAttribute('aria-selected',k===i);b.onclick=()=>go(k,true);dots.append(b)})}
+  function go(n,user){const all=slides();if(!all.length)return;i=(n+all.length)%all.length;
+    all.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-selected',k===i));t0=performance.now();if(user)prog.style.width='0%'}
+  function tick(now){raf=requestAnimationFrame(tick);
+    const active=playing&&!paused&&inView&&!document.hidden;
+    if(!active){t0=now-(parseFloat(prog.style.width||0)/100)*dur();return}
+    const p=Math.min(1,(now-t0)/dur());prog.style.width=(p*100)+'%';if(p>=1){go(i+1);prog.style.width='0%'}}
+  function setPlay(v){playing=v;playBtn.textContent=v?'❚❚':'▶';playBtn.setAttribute('aria-label',v?'Pause slideshow':'Play slideshow');stage.setAttribute('aria-live',v?'off':'polite')}
+  document.getElementById('carPrev').onclick=()=>go(i-1,true);
+  document.getElementById('carNext').onclick=()=>go(i+1,true);
+  playBtn.onclick=()=>setPlay(!playing);
+  car.addEventListener('mouseenter',()=>paused=true);car.addEventListener('mouseleave',()=>paused=false);
+  car.addEventListener('focusin',()=>paused=true);car.addEventListener('focusout',()=>paused=false);
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1,true);if(e.key==='ArrowLeft')go(i-1,true)});
+  let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),true);sx=null});
+  stage.addEventListener('click',e=>{const im=e.target.closest('.slide.img img');if(im)window.open(im.src,'_blank','noopener')});
+  new IntersectionObserver(es=>es.forEach(e=>inView=e.isIntersecting),{threshold:.35}).observe(car);
+  document.addEventListener('media:loaded',e=>{const {byP,pub}=e.detail;
+    stage.querySelectorAll('.slide.up').forEach(s=>s.remove());
+    (byP.workflow||[]).filter(m=>m.kind==='image').forEach(m=>{const d=document.createElement('div');d.className='slide img up';d.dataset.kind='img';d.setAttribute('aria-roledescription','slide');
+      const im=document.createElement('img');im.src=pub(m.path);im.alt=m.title||'How I work slide';im.loading='lazy';d.append(im);stage.append(d)});
+    drawDots();go(Math.min(i,slides().length-1))});
+  setPlay(playing);drawDots();go(0);raf=requestAnimationFrame(tick);
+})();
 // table rows open links
 document.querySelectorAll('.tbl tr[data-href]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(tr.dataset.href,'_blank','noopener')}));
 // card details

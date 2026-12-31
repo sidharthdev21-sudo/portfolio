@@ -312,6 +312,7 @@
   .cta .c3{position:absolute;left:40%;top:20px;width:18px;height:18px;border-radius:50%;background:#CD519D}
   footer{padding:32px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--text-subtlest)}
   footer a{color:var(--link)}
+  footer .owner-link{color:var(--text-subtlest)}
 
   /* overlays */
   .lb{position:fixed;inset:0;z-index:50;background:rgba(9,30,66,.88);display:none;align-items:center;justify-content:center}
@@ -548,7 +549,7 @@
     <div><h2>Let's build something people use.</h2><p>I'm looking for an Associate Product Manager role where I can own problems end to end. Happy to walk you through any of these projects.</p></div>
     <div class="cta-actions"><a class="btn lg" href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">Connect on LinkedIn <svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
   <a class="btn lg ghost" href="mailto:sidharthdev21@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> sidharthdev21@gmail.com</a></div></div>
-  <footer><span>© 2026 Sid Dev · Kochi, India · <a href="mailto:sidharthdev21@gmail.com">sidharthdev21@gmail.com</a></span><a href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">LinkedIn</a></footer>
+  <footer><span>© 2026 Sid Dev · Kochi, India · <a href="mailto:sidharthdev21@gmail.com">sidharthdev21@gmail.com</a></span><span><a href="https://www.linkedin.com/in/sid-dev-751323109/" target="_blank" rel="noopener">LinkedIn</a> · <a href="#admin" id="ownerLink" class="owner-link">Owner sign in</a></span></footer>
 </div>
 </main>
 
@@ -597,6 +598,7 @@
   b.onclick=()=>set(m.hidden);m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   document.addEventListener('media:loaded',()=>{document.getElementById('mmVideos').hidden=document.getElementById('videos').hidden});})();
+document.getElementById('ownerLink').addEventListener('click',e=>{e.preventDefault();if(window.__openAdm)window.__openAdm()});
 // table rows open links
 document.querySelectorAll('.tbl tr[data-href]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(tr.dataset.href,'_blank','noopener')}));
 // card details
@@ -756,6 +758,7 @@ document.getElementById('photoInput').onchange=e=>{const f=[...e.target.files].f
   // Owner sign-in: open with #admin in the URL
   const adm=document.getElementById('adm'),form=document.getElementById('admForm'),msg=document.getElementById('admMsg'),bar=document.getElementById('ownbar');
   function openAdm(){adm.classList.add('on');document.getElementById('admEmail').focus()}
+  window.__openAdm=openAdm;
   function closeAdm(){adm.classList.remove('on');msg.textContent='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname)}
   document.getElementById('admCancel').onclick=closeAdm;
   form.addEventListener('submit',async e=>{

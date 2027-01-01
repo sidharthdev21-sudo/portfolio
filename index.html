@@ -461,6 +461,22 @@
   .spark svg{width:110px;height:30px}
   .spark polyline{fill:none;stroke:var(--green);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260}
   .frame.on .spark polyline{animation:dr 1.2s 1.6s ease forwards}
+  .v.flow{display:grid;gap:10px;max-width:400px}
+  .fc{display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:16px;padding:5px 9px;border-radius:6px;background:var(--surface-sunken);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+  .fc.gr{background:#DCFFF1;color:#164B35;box-shadow:inset 0 0 0 1px #7EE2B8}
+  .fc.pu{background:#F3F0FF;color:#352C63;box-shadow:inset 0 0 0 1px #B8ACF6}
+  [data-theme="dark"] .fc.gr{background:#1C3329;color:#7EE2B8}[data-theme="dark"] .fc.pu{background:#2B273F;color:#B8ACF6}
+  .frow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.frow.split{justify-content:space-between}.fa{font-style:normal;color:var(--text-subtlest)}
+  .lane{border-radius:8px;padding:8px;display:grid;gap:6px}
+  .lane.npd{border:1.5px dashed #8270DB}.lane.gtm{border:1.5px solid var(--border)}
+  .lane-t{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-subtlest)}
+  .lane.npd .lane-t{color:#6E5DC6}
+  .lc{display:flex;flex-wrap:wrap;gap:5px}.lc .fc{font-size:11px;padding:4px 7px}
+  .frame.on .fc.s{animation:flit 5s step-end infinite;animation-delay:calc(var(--k)*.5s + 1s)}
+  @keyframes flit{0%{background:var(--selected);box-shadow:inset 0 0 0 2px var(--brand);color:var(--brand)}10%,100%{background:var(--surface-sunken);box-shadow:inset 0 0 0 1px var(--border);color:var(--text)}}
+  .floop{font-size:12px;color:var(--text-subtle);font-weight:600}
+  .fr-tool a{font-size:13px;font-weight:600;color:var(--link,var(--brand));margin-left:4px}
+  @media(prefers-reduced-motion:reduce){.frame.on .fc.s{animation:none}}
   .car-bar{height:3px;background:var(--neutral)}
   .car-bar span{display:block;height:100%;width:0;background:var(--brand)}
   .car-ctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
@@ -623,8 +639,10 @@
       <p>How I take a problem from discovery to launch in sprints, keeping developers, designers, marketers, investors and users aligned.</p></div></div>
     <div class="car rv" id="car" role="region" aria-roledescription="carousel" aria-label="How I work">
       <div class="car-stage" id="carStage" aria-live="off">
-        <div class="slide img on" data-kind="img" aria-roledescription="slide" aria-label="1 of 7: Product management workflow"><img src="workflow-1.webp" alt="Product management workflow: portfolio management, market and product planning, new product development (market scanning, proposition, design, production, data strategy, testing and launch), then marketing, promotions, sales and customer feedback." width="2172" height="724"></div>
-        <div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="2 of 7: Understand the real problem">
+        <div class="slide frame on" data-kind="frame" aria-roledescription="slide" aria-label="1 of 7: The product management workflow">
+      <div class="fr-l"><span class="fr-step">Overview · The big picture</span><h3>How a product moves from idea to market</h3><ul><li style="--d:0.15s">Plan the portfolio and choose: improve an existing product or build a new one</li><li style="--d:0.27s">Develop new products: ideate, validate, design, build, test</li><li style="--d:0.39s">Launch through marketing and sales, then feed customer feedback back in</li></ul><div class="fr-tool"><span class="tool conf">Confluence</span><span class="tool jira">Jira</span><a href="workflow-1.webp" target="_blank" rel="noopener">See the full diagram</a></div></div>
+      <div class="fr-r" aria-hidden="true"><div class="v flow"><div class="doc-h" style="--d:.15s"><b>Product management workflow</b></div><div class="frow" style="--d:.3s"><span class="fc pu" style="--d:0.3s">Portfolio</span><i class="fa">→</i><span class="fc gr" style="--d:0.3s">Market &amp; product planning</span></div><div class="frow split" style="--d:.45s"><span class="fc">Existing product</span><span class="fc gr">New product</span></div><div class="lane npd" style="--d:.6s"><span class="lane-t">Discover &amp; develop</span><div class="lc"><span class="fc s" style="--k:0">Scan &amp; ideate</span><span class="fc s" style="--k:1">Proposition</span><span class="fc s" style="--k:2">Design</span><span class="fc s" style="--k:3">Build</span><span class="fc s" style="--k:4">Data strategy</span><span class="fc s" style="--k:5">Test &amp; launch</span></div></div><div class="lane gtm" style="--d:.75s"><span class="lane-t">Go to market</span><div class="lc"><span class="fc s" style="--k:6">Marketing enablement</span><span class="fc s" style="--k:7">Promotions</span><span class="fc s" style="--k:8">Sales</span><span class="fc s" style="--k:9">Service &amp; feedback</span></div></div><div class="floop" style="--d:.9s">↺ Feedback flows back into portfolio planning</div></div></div><div class="fr-stk"><span class="fr-stk-l">Working with</span><span class="sh on" style="--c:#0C66E4"><i>D</i>Developers</span><span class="sh on" style="--c:#8270DB"><i>D</i>Designers</span><span class="sh on" style="--c:#E56910"><i>M</i>Marketers</span><span class="sh on" style="--c:#1F845A"><i>I</i>Investors</span><span class="sh on" style="--c:#CD519D"><i>U</i>Users</span></div>
+    </div><div class="slide frame" data-kind="frame" aria-roledescription="slide" aria-label="2 of 7: Understand the real problem">
       <div class="fr-l"><span class="fr-step">Step 1 of 6 · Discover</span><h3>Understand the real problem</h3><ul><li style="--d:0.15s">Talk to users and scan the market</li><li style="--d:0.27s">Write the problem statement and hypotheses</li><li style="--d:0.39s">Agree on what success looks like</li></ul><div class="fr-tool"><span class="tool conf">Confluence</span><span>research notes, interview insights, problem brief</span></div></div>
       <div class="fr-r" aria-hidden="true"><div class="v doc"><div class="doc-h"><b>Problem brief</b><span class="tool conf sm">Confluence</span></div>
   <span class="ln w90"></span><span class="ln w70"></span><span class="ln w80"></span>

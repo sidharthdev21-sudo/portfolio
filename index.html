@@ -272,6 +272,9 @@
   .vtitle:focus{border-color:var(--border-focus)}
   .mgrid.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:2px}
   .mgrid.reels:focus{outline:none}
+  .mgrid.reels.clipped{overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--peek)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--peek)),transparent)}
+  .seemore{display:flex;width:max-content;margin:12px auto 0;position:relative}
+  .seemore[hidden]{display:none}
   .mgrid.reels>*{min-width:0;aspect-ratio:16/9;border-radius:8px}
   #videos .vnav{display:none}
   @media(max-width:900px){.mgrid.reels{grid-template-columns:repeat(2,1fr)}}
@@ -691,6 +694,7 @@
       <div class="sec-h vh rv in"><div><span class="h-over">Learning in public</span><h2>Product concepts explained <small>(photos &amp; videos)</small></h2></div>
         <div class="vnav"><button type="button" class="vbtn" data-d="-1" aria-label="Scroll left">‹</button><button type="button" class="vbtn" data-d="1" aria-label="Scroll right">›</button></div></div>
       <div class="mgrid reels" tabindex="0" aria-label="Product management photos and videos"></div>
+      <button type="button" class="btn default lg seemore" aria-expanded="false" hidden>See more</button>
       <p class="mnote"></p>
     </div>
   </section>
@@ -934,6 +938,24 @@ document.getElementById('photoInput').onchange=e=>{const f=[...e.target.files].f
     if(bad.length) note(b,'Skipped: '+bad.join(', '),true);
   }
 
+  // Show two rows plus a peek of the third until "See more" is pressed
+  document.querySelectorAll('.vblock').forEach(b=>{
+    const g=b.querySelector('.reels'), btn=b.querySelector('.seemore'); if(!g||!btn) return;
+    let open=false;
+    function fit(){
+      const tiles=[...g.children], cs=getComputedStyle(g), cols=cs.gridTemplateColumns.split(' ').length, shown=cols*2;
+      const h=tiles.length?tiles[0].offsetHeight:0, extra=tiles.length>shown, clip=extra&&!open&&h>0;
+      btn.hidden=!extra; btn.textContent=open?'See less':'See more'; btn.setAttribute('aria-expanded',open);
+      g.classList.toggle('clipped',clip);
+      const peek=Math.round(h*.45), gap=parseFloat(cs.rowGap)||0;
+      g.style.setProperty('--peek',peek+'px');
+      g.style.maxHeight=clip?(parseFloat(cs.paddingTop)+2*(h+gap)+peek)+'px':'';
+      tiles.forEach((t,i)=>t.inert=clip&&i>=shown);
+    }
+    btn.addEventListener('click',()=>{open=!open;fit();if(!open)b.scrollIntoView({block:'start'})});
+    new ResizeObserver(fit).observe(g);
+    new MutationObserver(fit).observe(g,{childList:true});
+  });
   document.querySelectorAll('.vbtn').forEach(btn=>btn.addEventListener('click',()=>{
     const g=btn.closest('.vblock').querySelector('.reels'); g.scrollBy({left:(+btn.dataset.d)*g.clientWidth*.8,behavior:'smooth'})}));
   document.querySelectorAll('.reels').forEach(g=>g.addEventListener('keydown',e=>{

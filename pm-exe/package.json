@@ -1,0 +1,11 @@
+{
+  "name": "pm-exe",
+  "private": true,
+  "description": "Animation code for the PM.exe video series",
+  "dependencies": {
+    "@fontsource/caveat-brush": "^6.0.1",
+    "@fontsource/patrick-hand": "^6.0.2",
+    "@fontsource/permanent-marker": "^6.0.0",
+    "playwright": "*"
+  }
+}
